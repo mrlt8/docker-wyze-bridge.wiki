@@ -11,7 +11,7 @@ https://github.com/mrlt8/docker-wyze-bridge
 ```
 docker-compose.sample.yml
 ```
-7.  Select **Add an environment variable** and set the name as `WYZE_EMAIL` and set the value as your wyze email
-8.  Select **Add an environment variable** again and set the name as `WYZE_PASSWORD` and set the value as your wyze password
+7.  Select **Add an environment variable** and set the **name** as `WYZE_EMAIL` and set the **value** as your wyze email
+8.  Select **Add an environment variable** again and set the **name** as `WYZE_PASSWORD` and set the **value** as your wyze password
 9. Select **Deploy the stack** 
 
