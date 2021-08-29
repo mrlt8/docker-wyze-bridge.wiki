@@ -1,0 +1,24 @@
+# Use as an Add-on
+
+## Install
+1. From the **Supervisor** main panel open the **Add-on store**
+2. Select the **three dots** on top right and **Repositories** from the drop down menu
+3. Add this URL:
+`https://github.com/mrlt8/docker-wyze-bridge`
+4. You should now be able to install Docker Wyze Bridge as an add-on
+
+## Config
+Once installed, you'll need to add the email and password associated with your wyze account on the configuration tab before starting the container.
+
+## Additional Info
+
+### 2FA Verification
+If you have Multi-Factor Authentication enabled on your wyze account ("Two-Step Verification" in the wyze app), you'll need to enter your verification code when you login. To have the container read the code, create and add your code to a file named `mfa_token` in your `/config` folder. You should be able to use smb or ssh to access your /config folder.
+### Still Image
+The add-on should automatically grab a thumbnail for each of your cameras from wyze and save it to `/config/www/cam-name.jpg` which should be accessible at `http://127.0.0.1:8123/local/cam-name.jpg`
+
+# Adding Cameras
+## Generic Camera
+Your cameras can be added to Home Assistant using the [generic camera platform](https://www.home-assistant.io/integrations/generic/).
+- **still_image_url**: `http://127.0.0.1:8123/local/cam-name.jpg`
+- **stream_source**: `rtsp://127.0.0.1:8554/cam-name`
