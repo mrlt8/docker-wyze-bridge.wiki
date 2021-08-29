@@ -22,3 +22,7 @@ The add-on should automatically grab a thumbnail for each of your cameras from w
 Your cameras can be added to Home Assistant using the [generic camera platform](https://www.home-assistant.io/integrations/generic/).
 - **still_image_url**: `http://127.0.0.1:8123/local/cam-name.jpg`
 - **stream_source**: `rtsp://127.0.0.1:8554/cam-name`
+
+## FFmpeg Camera
+The [FFmpeg Camera platform](https://www.home-assistant.io/integrations/camera.ffmpeg/) can also be used with the advantage of automatically generating an updated thumbnail.
+- **input**: `rtsp://127.0.0.1:8554/cam-name`
