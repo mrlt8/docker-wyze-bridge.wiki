@@ -14,8 +14,23 @@ Once installed, you'll need to add the email and password associated with your w
 
 ### 2FA Verification
 If you have Multi-Factor Authentication enabled on your wyze account ("Two-Step Verification" in the wyze app), you'll need to enter your verification code when you login. To have the container read the code, create and add your code to a file named `mfa_token` in your `/config` folder. You should be able to use smb or ssh to access your /config folder.
+
 ### Still Image
 The add-on should automatically grab a thumbnail for each of your cameras from wyze and save it to `/config/www/cam-name.jpg` which should be accessible at `http://127.0.0.1:8123/local/cam-name.jpg`
+
+### Additional ENV Options 
+Additional environmental options can be passed to the container by going to the add-on's **Configuration** tab, selecting the ellipsis on the right side of Options, and selecting **Edit in YAML**. 
+
+**Note: Formatting in HA is slightly different than the standard docker-compose yml.**
+
+in Home Assistant, USE:
+```yaml
+FILTER_NAMES: Front Door, porch
+```
+instead of the standard:
+```yaml
+- FILTER_NAMES=Front Door, porch
+```
 
 # Adding Cameras
 ## Generic Camera
