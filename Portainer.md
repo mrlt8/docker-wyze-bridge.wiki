@@ -1,4 +1,5 @@
 # Add docker-wzye-bridge as a Portainer stack
+
 1. Go to the **Stacks** page
 2. Select the **+ Add Stack** button
 3. Give your stack a name (e.g. "wyze-bridge")
@@ -15,3 +16,4 @@ docker-compose.sample.yml
 8.  Select **Add an environment variable** again and set the **name** as `WYZE_PASSWORD` and set the **value** as your wyze password
 9. Select **Deploy the stack** 
 
+https://documentation.portainer.io/v2.0/stacks/create/#deploy-from-github-repository
