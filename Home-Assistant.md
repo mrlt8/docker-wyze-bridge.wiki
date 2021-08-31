@@ -13,7 +13,9 @@ Once installed, you'll need to add the email and password associated with your w
 ## Additional Info
 
 ### 2FA Verification
-If you have Multi-Factor Authentication enabled on your wyze account ("Two-Step Verification" in the wyze app), you'll need to enter your verification code when you login. To have the container read the code, create and add your code to a file named `mfa_token` in your `/config` folder. You should be able to use smb or ssh to access your /config folder.
+If you have Multi-Factor Authentication enabled on your wyze account ("Two-Step Verification" in the wyze app), you'll need to enter your verification code when you login. 
+
+To have the container read the code, add your code to the text file: `/config/wyze-bridge/mfa_token.txt`.
 
 ### Still Image
 The add-on should automatically grab a thumbnail for each of your cameras from wyze and save it to `/config/www/cam-name.jpg` which should be accessible at `http://127.0.0.1:8123/local/cam-name.jpg`
