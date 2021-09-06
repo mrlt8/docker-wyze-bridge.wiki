@@ -20,6 +20,8 @@ To have the container read the code, add your code to the text file: `/config/wy
 ### Still Image
 The add-on should automatically grab a thumbnail for each of your cameras from wyze and save it to `/config/www/cam-name.jpg` which should be accessible at `http://127.0.0.1:8123/local/cam-name.jpg`
 
+The add-on will use `API_THUMB` by default which will pull the image from the wyze api once, but you can enable `RTSP_THUMB` if you want it to capture the image directly from the RTSP stream every 180 seconds.
+
 ### Additional ENV Options 
 Additional environmental options can be passed to the container by going to the add-on's **Configuration** tab, selecting the ellipsis on the right side of Options, and selecting **Edit in YAML**. 
 
