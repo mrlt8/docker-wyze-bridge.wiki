@@ -1,10 +1,10 @@
 # Use as an Add-on
 
 ## Install
-1. From the **Supervisor** main panel open the **Add-on store**
-2. Select the **three dots** on top right and **Repositories** from the drop down menu
-3. Add this URL:
-`https://github.com/mrlt8/docker-wyze-bridge`
+1. Add the docker-wyze-bridge repo:
+
+   [![Open your Home Assistant instance and show the add add-on repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmrlt8%2Fdocker-wyze-bridge)
+
 4. You should now be able to install Docker Wyze Bridge as an add-on
 
 ## Config
