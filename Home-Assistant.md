@@ -22,6 +22,10 @@ The add-on should automatically grab a thumbnail for each of your cameras from w
 
 The add-on will use `SNAPSHOT: API` by default which will pull the image from the wyze api once, but you can set `SNAPSHOT: RTSP` if you want it to capture the image directly from the RTSP stream every 180 seconds.
 
+### MQTT 
+
+MQTT discovery will be enabled by default if available. This can be disabled by setting `MQTT_HOST: false`
+
 ### Additional ENV Options 
 Additional environmental options can be passed to the container by going to the add-on's **Configuration** tab, selecting the ellipsis on the right side of Options, and selecting **Edit in YAML**. 
 
