@@ -2,7 +2,7 @@ Support for HomeKit Secure Video with AI detection and encrypted iCloud recordin
 
 ## Setup
 
-1. Install Scrypted
+1. Install [Scrypted](https://github.com/koush/scrypted/wiki/Docker)
 2. Open `https://your-scrypted-ip:9443/`
 3. Install the `@scrypted/homekit` Plugin from the available plugins tab
 4. Install the `@scrypted/rtsp` Plugin and **Add RTSP Camera** for each of your cameras
