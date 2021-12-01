@@ -19,6 +19,6 @@ Support for HomeKit Secure Video with local object and face recognition, and enc
 
 ## Additional Information 
 
-* Certain features may require a higher tier of [iCloud+](https://support.apple.com/guide/icloud/icloud-homekit-secure-video-mme054c72692/icloud).
+* Certain features may require a higher tier of [iCloud storage](https://support.apple.com/guide/icloud/icloud-homekit-secure-video-mme054c72692/icloud).
 * [Face Recognition in HomeKit](https://support.apple.com/guide/iphone/face-recognition-iph04af43727/ios) 
 * [People, animals, vehicles, and package notification config](https://support.apple.com/guide/iphone/configure-cameras-iph7bc5df9d9/ios) 
