@@ -8,12 +8,16 @@
 ```
 https://github.com/mrlt8/docker-wyze-bridge
 ```
-6. Set **Compose path** as:
+6. Set **Repository reference**
+```
+refs/heads/main
+```
+7. Set **Compose path** as:
 ```
 docker-compose.sample.yml
 ```
-7.  Select **Add an environment variable** and set the **name** as `WYZE_EMAIL` and set the **value** as your wyze email
-8.  Select **Add an environment variable** again and set the **name** as `WYZE_PASSWORD` and set the **value** as your wyze password
-9. Select **Deploy the stack** 
+8.  Select **Add an environment variable** and set the **name** as `WYZE_EMAIL` and set the **value** as your wyze email
+9.  Select **Add an environment variable** again and set the **name** as `WYZE_PASSWORD` and set the **value** as your wyze password
+10. Select **Deploy the stack** 
 
 https://documentation.portainer.io/v2.0/stacks/create/#deploy-from-github-repository
