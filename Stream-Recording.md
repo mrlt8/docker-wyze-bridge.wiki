@@ -1,0 +1,59 @@
+### Stream Recording
+
+The bridge can be configured to record all or select camera streams to the container which can be mapped to a local directory.
+
+#### Enable recording
+
+```yaml
+environment:
+...
+  - TZ=America/New_York
+  - RECORD_ALL=True
+volumes:
+  - /local/path/:/record/
+```
+
+Or to specify select cameras, where `CAM_NAME` is the camera name in UPPERCASE and `_` in place of spaces and hyphens:
+
+```yaml
+  - RECORD_CAM_NAME=True
+  - RECORD_OTHER_CAM=True
+```
+
+#### Recording configuration
+
+- Recording location:
+
+  You can specify the directory where the videos will be saved by mapping your `/local/path/on/host/` to the `/record/` directory in the container:
+
+  ```yaml
+  volume:
+        - /local/path/on/host/:/record/
+  ```
+
+  You can also configure the path where the clips will be saved using `RECORD_PATH`. The camera name is available as an optional variable `{cam_name}` for lowercase and `{CAM_NAME}` for uppercase
+
+  ```yaml
+    - RECORD_PATH=/record/{cam_name}
+  ```
+
+- File name config:
+  
+  By default, the bridge will name the files with the current date time using the format: `CAM_NAME_YYYY-MM-DD_HH-MM-SS_TZ.mp4`. The camera name is available as an optional variable `{cam_name}` for lowercase and `{CAM_NAME}` for uppercase, and the time portion of the name can be customized using the [strftime](https://strftime.org) format:
+
+  ```yaml
+    - RECORD_FILE_NAME={cam_name}_%Y%m%d_%H_%M_%S
+  ```
+
+  The timezone used for the name can be configured using [TZ database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones):
+
+  ```yaml
+    - TZ=America/New_York
+  ```
+
+- File segment length:
+  
+  The bridge will split the recordings into 60 second clips from the top of the hour by default, however, this can be changed using:
+
+  ```yaml
+    - RECORD_LENGTH=300
