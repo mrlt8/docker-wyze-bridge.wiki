@@ -24,7 +24,7 @@ See Portainer documentation for additional info: https://docs.portainer.io/v/ce-
 
 # Multi-Factor Authentication
 
-Two-factor authentication ("Two-Step Verification" in the wyze app) is supported and will automatically be detected, however additional steps are required to enter your verification code.
+If you have Multi-Factor Authentication enabled on your wyze account ("Two-Step Verification" in the wyze app), you'll need to enter your verification code when you login.
 
 1. Find the _console icon_ in **Quick Actions** for your container (can also be found on the **Container Details** page):
 
