@@ -27,7 +27,7 @@ Or to specify select cameras, where `CAM_NAME` is the camera name in UPPERCASE a
   You can specify the directory where the videos will be saved by mapping your `/local/path/on/host/` to the `/record/` directory in the container:
 
   ```yaml
-  volume:
+  volumes:
         - /local/path/on/host/:/record/
   ```
 
