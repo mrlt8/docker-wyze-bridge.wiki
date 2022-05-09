@@ -7,7 +7,8 @@ Support for HomeKit Secure Video with local object and face recognition, and enc
 3. Install the `@scrypted/homekit` Plugin from the available plugins tab
 4. Install the `@scrypted/rtsp` Plugin and **Add RTSP Camera** for each of your cameras
     * Fill out **RTSP Stream URL** with the uri to your camera: `rtsp://127.0.0.1:8554/cam-name`
-    * Tick **No Audio**
+        * _If you're running wyze bridge on a different machine_, replace `127.0.0.1` with the appropriate IP.
+        * _If not using audio in wyze bridge,_ tick **No Audio** 
     * Save (the rest of the fields can be left blank)
 5. Install the `@scrypted/opencv` plugin.
 6. Install the `@scrypted/prebuffer-mixin` plugin.
