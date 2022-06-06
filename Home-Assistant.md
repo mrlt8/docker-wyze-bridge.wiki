@@ -40,6 +40,29 @@ instead of the standard:
 - FILTER_NAMES=Front Door, porch
 ```
 
+## Camera Specific Options
+
+Camera specific options can now be passed to the bridge using `CAM_OPTIONS`. To do so you, will need to specify the `CAM_NAME` and the option(s) that you want to pass to the camera.
+
+`CAM_OPTIONS`:
+
+```YAML
+- CAM_NAME: Front
+  AUDIO: true
+  ROTATE: true
+- CAM_NAME: Back door
+  QUALITY: SD50
+```
+
+Available options:
+
+- `AUDIO` - enable audio for this camera.
+- `FFMPEG` - use a custom ffmpeg command for this camera.
+- `NET_MODE` - change the allowed net mode for this camera only.
+- `ROTATE` - rotate this camera 90 degrees clockwise.
+- `QUALITY` - Adjust the quality for this camera only.
+
+
 # Adding Cameras
 ## Generic Camera
 Your cameras can be added to Home Assistant using the [generic camera platform](https://www.home-assistant.io/integrations/generic/).
