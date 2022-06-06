@@ -10,8 +10,6 @@
 ## Config
 Once installed, you'll need to add the email and password associated with your wyze account on the configuration tab before starting the container.
 
-## Additional Info
-
 ### 2FA Verification
 If you have Multi-Factor Authentication enabled on your wyze account ("Two-Step Verification" in the wyze app), you'll need to enter your verification code when you login. 
 
@@ -26,8 +24,8 @@ The add-on will use `SNAPSHOT: API` by default which will pull the image from th
 
 MQTT discovery will be enabled by default if available. This can be disabled by setting `MQTT_HOST: false`
 
-### Additional ENV Options 
-Additional environmental options can be passed to the container by going to the add-on's **Configuration** tab, selecting the ellipsis on the right side of Options, and selecting **Edit in YAML**. 
+
+### Other Config Options
 
 **Note: Formatting in HA is slightly different than the standard docker-compose yml.**
 
@@ -40,7 +38,7 @@ instead of the standard:
 - FILTER_NAMES=Front Door, porch
 ```
 
-## Camera Specific Options
+### Camera Specific Options
 
 Camera specific options can now be passed to the bridge using `CAM_OPTIONS`. To do so you, will need to specify the `CAM_NAME` and the option(s) that you want to pass to the camera.
 
