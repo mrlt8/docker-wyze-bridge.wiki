@@ -54,12 +54,15 @@ Camera specific options can now be passed to the bridge using `CAM_OPTIONS`. To 
 
 Available options:
 
+Available options:
+
 - `AUDIO` - enable audio for this camera.
 - `FFMPEG` - use a custom ffmpeg command for this camera.
+- `LIVESTREAM` - specify a rtmp url to livestream to for this camera.
 - `NET_MODE` - change the allowed net mode for this camera only.
-- `ROTATE` - rotate this camera 90 degrees clockwise.
 - `QUALITY` - Adjust the quality for this camera only.
-
+- `RECORD` - enable recording for this camera.
+- `ROTATE` - rotate this camera 90 degrees clockwise.
 
 # Adding Cameras
 ## Generic Camera
