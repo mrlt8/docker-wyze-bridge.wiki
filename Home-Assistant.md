@@ -54,8 +54,6 @@ Camera specific options can now be passed to the bridge using `CAM_OPTIONS`. To 
 
 Available options:
 
-Available options:
-
 - `AUDIO` - enable audio for this camera.
 - `FFMPEG` - use a custom ffmpeg command for this camera.
 - `LIVESTREAM` - specify a rtmp url to livestream to for this camera.
@@ -63,6 +61,11 @@ Available options:
 - `QUALITY` - Adjust the quality for this camera only.
 - `RECORD` - enable recording for this camera.
 - `ROTATE` - rotate this camera 90 degrees clockwise.
+
+### rtsp-simple-server
+
+[rtsp-simple-server](https://github.com/aler9/rtsp-simple-server/blob/main/rtsp-simple-server.yml) options can be customized by entering each customization into `RTSP_SIMPLE_SERVER`, e.g. use `paths_all_readusers=123` for `paths: all: readuser:123`.
+
 
 # Adding Cameras
 ## Generic Camera
