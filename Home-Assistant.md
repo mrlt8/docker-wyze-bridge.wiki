@@ -64,7 +64,7 @@ Available options:
 
 ### rtsp-simple-server
 
-[rtsp-simple-server](https://github.com/aler9/rtsp-simple-server/blob/main/rtsp-simple-server.yml) options can be customized by entering each customization into `RTSP_SIMPLE_SERVER`, e.g. use `paths_all_readusers=123` for `paths: all: readuser:123`.
+[rtsp-simple-server](https://github.com/aler9/rtsp-simple-server/blob/main/rtsp-simple-server.yml) options can be customized by entering each customization into `RTSP_SIMPLE_SERVER`, e.g. use `paths_all_readuser=123` for `paths: all: readuser:123`.
 
 
 # Adding Cameras
