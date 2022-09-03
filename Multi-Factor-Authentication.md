@@ -1,4 +1,9 @@
-Two-factor authentication ("Two-Step Verification" in the wyze app) is supported and will automatically be detected, however additional steps are required to enter your verification code.
+Two-factor authentication is supported and will automatically be detected, however additional steps are required to enter your verification code.
+
+# WebUI
+
+Starting with v1.8.7, visiting the WebUI should give you a form where you can submit your 2FA code.
+
 
 # Docker
 
@@ -17,7 +22,14 @@ Two-factor authentication ("Two-Step Verification" in the wyze app) is supported
 
 - Generate Time-based One-Time Passwords:
 
-  You can have the bridge auto generate and enter a Time-based One-Time Password (TOTP) by adding the secret key to the file `/tokens/totp` on standard installs or `/config/wyze-bridge/totp` for Home Assistant installs. You will need to create the file if it doesn't exist and mount it if necessary.
+  You can have the bridge auto generate and enter a Time-based One-Time Password (TOTP) by setting `TOTP_KEY` in your docker-compose.yml:
+
+  ```YAML
+  environment:
+      - TOTP_KEY=MYSECRETKEY12345
+  ```
+
+  Or by adding the secret key to the file `/tokens/totp` on standard installs or `/config/wyze-bridge/totp` for Home Assistant installs. You will need to create the file if it doesn't exist and mount it if necessary.
 
 # Home Assistant
 
