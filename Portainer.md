@@ -22,9 +22,15 @@ docker-compose.sample.yml
 
 See Portainer documentation for additional info: https://docs.portainer.io/v/ce-2.11/user/docker/stacks/add#option-3-git-repository
 
-# Multi-Factor Authentication
+# Two-Factor Authentication
 
-If you have Multi-Factor Authentication enabled on your wyze account ("Two-Step Verification" in the wyze app), you'll need to enter your verification code when you login.
+If you have Two-Factor Authentication enabled on your wyze account ("Two-Step Verification" in the wyze app), you'll need to enter your verification code when you login.
+
+
+**Starting with v1.8.7, visiting the WebUI should give you a form where you can submit your 2FA code.**
+
+***
+
 
 1. Find the _console icon_ in **Quick Actions** for your container (can also be found on the **Container Details** page):
 
