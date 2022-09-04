@@ -4,6 +4,9 @@ Two-factor authentication is supported and will automatically be detected, howev
 
 Starting with v1.8.7, visiting the WebUI should give you a form where you can submit your 2FA code.
 
+<img width="586" alt="2fa" src="https://user-images.githubusercontent.com/67088095/188294665-9884f5d5-1831-458f-8dee-c06eede6f14b.png">
+
+
 # Auto generate a TOTP
 
 You can have the bridge auto generate and enter a Time-based One-Time Password (TOTP) by setting the `TOTP_KEY` in your docker-compose.yml with the code from the Wyze App:
