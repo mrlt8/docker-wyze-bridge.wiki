@@ -6,6 +6,7 @@ Notes:
 * Compatibility issues with Homebridge #552
 
 ```yaml
+image: mrlt8/wyze-bridge:latest
 devices:
     - /dev:/dev
 environment:
@@ -20,6 +21,7 @@ Notes:
 * Requires docker image with alternate build of ffmpeeg  - e.g. `latest-hw`
 
 ```yaml
+image: mrlt8/wyze-bridge:latest-hw
 devices:
     - /dev:/dev
 environment:
