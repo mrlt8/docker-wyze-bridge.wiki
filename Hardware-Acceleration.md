@@ -1,0 +1,28 @@
+# Raspberry Pi
+
+Notes:
+
+* Works with standard docker images - e.g. `latest`
+* Compatibility issues with Homebridge #552
+
+```yaml
+devices:
+    - /dev:/dev
+environment:
+    - ROTATE_DOOR=True
+    - H264_ENC=h264_v4l2m2m
+```
+
+# Nvidia GPU
+
+Notes:
+
+* Requires docker image with alternate build of ffmpeeg  - e.g. `latest-hw`
+
+```yaml
+devices:
+    - /dev:/dev
+environment:
+    - ROTATE_DOOR=True
+    - H264_ENC=h264_nvenc
+```
