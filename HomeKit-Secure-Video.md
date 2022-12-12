@@ -2,7 +2,7 @@ Support for HomeKit Secure Video with local object and face recognition, and enc
 
 ## Setup
 
-1. Install [Scrypted](https://github.com/koush/scrypted/wiki/Installation:-Docker-Compose)
+1. Install [Scrypted](https://github.com/koush/scrypted#installation)
 2. Open `https://your-scrypted-ip:10443/`
 3. Install the `@scrypted/homekit` Plugin from the available plugins tab
 4. Install the `@scrypted/rtsp` Plugin and **Add RTSP Camera** for each of your cameras
