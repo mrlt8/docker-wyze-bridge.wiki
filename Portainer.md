@@ -3,24 +3,10 @@
 1. Go to the **Stacks** page
 2. Select the **+ Add Stack** button
 3. Give your stack a name (e.g. "wyze-bridge")
-4. Select **git Repository** under **Build method**
-5. Set **Repository URL** as: 
-```
-https://github.com/mrlt8/docker-wyze-bridge
-```
-6. Set **Repository reference**
-```
-refs/heads/main
-```
-7. Set **Compose path** as:
-```
-docker-compose.sample.yml
-```
-8.  Select **Add an environment variable** and set the **name** as `WYZE_EMAIL` and set the **value** as your wyze email
-9.  Select **Add an environment variable** again and set the **name** as `WYZE_PASSWORD` and set the **value** as your wyze password
-10. Select **Deploy the stack** 
+4. Copy the contents from the [docker-compose sample](https://raw.githubusercontent.com/mrlt8/docker-wyze-bridge/main/docker-compose.sample.yml) and paste it into Web editor and update the required information.
+5. Select **Deploy the stack** 
 
-See Portainer documentation for additional info: https://docs.portainer.io/v/ce-2.11/user/docker/stacks/add#option-3-git-repository
+See Portainer documentation for additional info: https://docs.portainer.io/user/docker/stacks/add#option-1-web-editor
 
 # Two-Factor Authentication
 
