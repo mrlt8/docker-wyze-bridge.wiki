@@ -23,7 +23,7 @@ http://localhost:5000/api/<camera-name>/enable
 http://localhost:5000/api/<camera-name>/disable
 ```
 
-### Camera controls:
+### Camera controls/commands
 
 (see [Camera Control](https://github.com/mrlt8/docker-wyze-bridge/wiki/Camera-Commands) for available commands)
 ```text
@@ -32,7 +32,7 @@ http://localhost:5000/api/<camera-name>/<command>
 
 ## Bridge Controls
 
-### Submit a Two-Factor Authentication (2FA) code:
+### Submit 2FA code
 
 ```text
 http://localhost:5000/mfa/123456
