@@ -1,5 +1,3 @@
-### Stream Recording
-
 The bridge can be configured to record all or select camera streams to the container which can be mapped to a local directory.
 
 #### Enable recording
