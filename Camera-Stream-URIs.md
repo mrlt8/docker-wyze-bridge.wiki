@@ -38,3 +38,10 @@ http://localhost:8888/cam-name/stream.m3u8
   ```text
   http://localhost:5000/cams.m3u8
   ```
+
+- WebRTC signaling:
+
+  ```text
+  https://localhost:8888/signaling/cam-name
+  https://localhost:8888/signaling/cam-name?kvs
+  ```
