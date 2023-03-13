@@ -58,7 +58,7 @@ Or to specify select cameras, where `CAM_NAME` is the camera name in UPPERCASE a
   ```yaml
     - RECORD_LENGTH=300
 
-## Live-streaming
+## Livestreaming
 
 Basic livestream support is available for YouTube and Facebook, but you can also specify any custom rtmp server for other services like Twitch.
 
