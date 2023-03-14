@@ -27,5 +27,5 @@ If you have Two-Factor Authentication enabled on your wyze account ("Two-Step Ve
 1. Add you verification code to the container using:
 
 ```bash
-echo "123456" > /tokens/mfa_token
+echo "123456" > /tokens/mfa_token.txt
 ```
