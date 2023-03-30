@@ -31,8 +31,8 @@ Available commands:
 | set_alarm_on                                                      | Turn on siren                                       | 1 for success                                               |
 | set_alarm_off                                                     | Turn off siren                                      | 1 for success                                               |
 | get_alarm_status                                                  | Get siren status                                    | (1,1) =  On, (2,2) = off                                    |
-| set_rotary_up, set_rotary_down, set_rotary_left, set_rotary_right | Move camera (small movements)                       | empty response                                              |
-| set_action_up, set_action_down, set_action_left, set_action_right | Move camera (max)                                   | 1 for success                                               |
+| set_rotary_up, set_rotary_down, set_rotary_left, set_rotary_right | Rotate camera (small movements)                       | empty response                                              |
+| set_action_up, set_action_down, set_action_left, set_action_right | Rotate camera (max)                                   | 1 for success                                               |
 | reset_rotation                                                    | reset rotation                                      | empty response                                              |
 | get_motion_tagging                                                | get motion tagging config (green box around motion) | 1 = On, 2 = Off                                             |
 | set_motion_tagging_on                                             | set motion tagging on                               | 1 for success                                               |
