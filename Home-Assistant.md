@@ -25,6 +25,9 @@ The add-on should automatically grab a thumbnail for each of your cameras from w
 
 The add-on will use `SNAPSHOT: API` by default which will pull the image from the wyze api once, but you can set `SNAPSHOT: RTSP` if you want it to capture the image directly from the RTSP stream every 180 seconds.
 
+`SNAPSHOT_FORMAT` can be used in combination with `SNAPSHOT` to specify the output file to be used for snapshot. e.g. `SNAPSHOT_FORMAT={cam_name}/%Y-%m-%d/%H-%M.jpg` could be used to save multiple snapshots.
+
+
 #### On-demand snapshots
 
 You can also grab a fresh snapshot by accessing the snapshot WebUI endpoint: 
@@ -75,9 +78,9 @@ Available options:
 - `RECORD` - enable recording for this camera.
 - `ROTATE` - rotate this camera 90 degrees clockwise.
 
-### rtsp-simple-server
+### MediaMTX
 
-[rtsp-simple-server](https://github.com/aler9/rtsp-simple-server/blob/main/rtsp-simple-server.yml) options can be customized by entering each customization into `RTSP_SIMPLE_SERVER`, e.g. use `paths_all_readuser=123` for `paths: all: readuser:123`.
+[MediaMTX](https://github.com/aler9/mediamtx/blob/main/mediamtx.yml) options can be customized by entering each customization into `MEDIA_MTX`, e.g. use `paths_all_readuser=123` for `paths: all: readuser:123`.
 
 
 # Adding Cameras

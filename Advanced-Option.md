@@ -18,10 +18,21 @@
 
 * `SNAPSHOT=RTSP` Will run every 180 seconds (configurable) and wll grab a new frame from the RTSP stream every iteration and save it to `/img/cam-name.jpg` on standard docker installs or `/config/www/cam-name.jpg` in Home Assistant mode. Can specify a custom interval with `SNAPSHOT=RTSP(INT)` e.g. `SNAPSHOT=RTSP30` to run every 30 seconds
 
+* `SNAPSHOT_FORMAT` can be used in combination with `SNAPSHOT` to specify the output file to be used for snapshot. e.g. `SNAPSHOT_FORMAT={cam_name}/%Y-%m-%d/%H-%M.jpg` could be used to create a timelapse with the snapshots.
+
 * `IMG_DIR=/img/` Specify the directory where the snapshots will be saved *within the container*. Use volumes in docker to map to an external directory.
 
 * `IMG_TYPE` Specify the file type of the image, e.g. `IMG_TYPE=png`. Will default to jpg.
 
+
+## Timelapse/Save multiple snapshots
+
+`SNAPSHOT_FORMAT` can be used in combination with `SNAPSHOT` to save multiple snapshots which can be used to create a timelapse:
+
+```yaml
+- SNAPSHOT=RTSP30
+- SNAPSHOT_FORMAT={cam_name}/%Y-%m-%d/%H-%M-%S.jpg
+```
 
 ## MQTT Config
 
@@ -90,22 +101,22 @@ or where `CAM_NAME` is the camera name in UPPERCASE and `_` in place of spaces a
 
 ## MediaMTX
 
-[MediaMTX](https://github.com/aler9/rtsp-simple-server/blob/main/rtsp-simple-server.yml) options can be customized as an environment variable in your docker-compose.yml by prefixing `RTSP_` to the UPPERCASE parameter.
+[MediaMTX](https://github.com/aler9/mediamtx/blob/main/mediamtx.yml) options can be customized as an environment variable in your docker-compose.yml by prefixing `MTX_` to the UPPERCASE parameter.
 
-e.g. use `- RTSP_RTSPADDRESS=:8555` to overwrite the default `rtspAddress`.
+e.g. use `- MTX_RTSPADDRESS=:8555` to overwrite the default `rtspAddress`.
 
-or `- RTSP_PATHS_ALL_READUSER=123` to customize a path specific option like `paths: all: readuser:123`
+or `- MTX_PATHS_ALL_READUSER=123` to customize a path specific option like `paths: all: readuser:123`
 
 For camera specific options with spaces in the name of the camera (e.g. `Front Door`), be sure to replace the spaces with the `URI_SEPARATOR` which defaults to `-`.  So `Front Door` would be represented as `FRONT-DOOR`, and `paths: Front Door: runOnReady: ffmpeg...` could be set in your docker-compose as:
 
 ```yaml
 environment:
   ...
-  - RTSP_PATHS_FRONT-DOOR_RUNONREADY=ffmpeg...
+  - MTX_PATHS_FRONT-DOOR_RUNONREADY=ffmpeg...
 ```
 
 * 🏠 For Home Assistant:
-  Enter each customization into `RTSP_SIMPLE_SERVER`, e.g. use `paths_all_readusers=123` for `paths: all: readuser:123`.
+  Enter each customization into `MEDIA_MTX`, e.g. use `paths_all_readusers=123` for `paths: all: readuser:123`.
 
 
 ## Offline camera IFTTT webhook
@@ -162,9 +173,9 @@ environment options:
 
 * `DEBUG_LEVEL` (debug|info|warning|error) Adjust the debug level.
 
-* `RTSP_READTIMEOUT` (str) Adjust the max number of seconds of missing frames allowed before a stream is restarted. Be sure to include the s after the number. Default: `20s`
+* `MTX_READTIMEOUT` (str) Adjust the max number of seconds of missing frames allowed before a stream is restarted. Be sure to include the s after the number. Default: `20s`
 
-* `RTSP_LOGLEVEL` (debug|info|warn) Adjust the verbosity of rtsp-simple-server; available values are "warn", "info", "debug".
+* `MTX_LOGLEVEL` (debug|info|warn) Adjust the verbosity of rtsp-simple-server; available values are "warn", "info", "debug".
 
 * `DEBUG_FFMPEG` (bool) Enable additional logging from FFmpeg.
 
