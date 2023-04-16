@@ -10,6 +10,16 @@ environment:
     - QUALITY=HD120
 ```
 
+#### Set quality for all substreams
+
+Defaults to SD30 if not specified.
+
+```yaml
+environment:
+    - SUB_QUALITY=SD60
+```
+
+
 #### Set quality for a single camera
 
 where `CAM_NAME` is the camera name in UPPERCASE and `_` in place of spaces and hyphens:
