@@ -76,7 +76,9 @@ Available options:
 - `NET_MODE` - change the allowed net mode for this camera only.
 - `QUALITY` - Adjust the quality for this camera only.
 - `RECORD` - enable recording for this camera.
-- `ROTATE` - rotate this camera 90 degrees clockwise.
+- `ROTATE` - rotate video ([rotation options](https://github.com/mrlt8/docker-wyze-bridge/wiki/Doorbell-and-Camera-Rotation#rotate-cameras))
+- `ROTATE_IMG` - rotate snapshots.
+- `SUBSTREAM` - enable high/low substream for this camera if supported.
 
 ### MediaMTX
 
