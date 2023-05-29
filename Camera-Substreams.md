@@ -8,6 +8,11 @@ rtsp://localhost:8554/cam-name-sub
 ```
 
 
+Note: The substream does not create a control thread, so you will need to send commands to the main stream.
+
+
+## Substream Config
+
 Enable substream for all cameras with supported firmware:
 
 ```text
@@ -20,4 +25,17 @@ Enable substream for a single camera without FW version check:
 SUBSTREAM_CAM_NAME=True
 ```
 
-Note: The substream does not create a control thread, so you will need to send commands to the main stream.
+The home assistant equivalent for a single camera be enabled under `Camera Specific Options` with:
+```yaml
+- CAM_NAME: My Camera
+  SUBSTREAM: true
+```
+
+The substream quality will default to SD30, but can be configured with:
+
+```yaml
+SUB_QUALITY=SD60
+```
+
+
+
