@@ -10,7 +10,7 @@ Rotation may require additional resources when enabled as the video has to be de
       - ROTATE_DOOR=True
   ```
 
-## Rotate cameras 
+## Rotate video 
   where `CAM_NAME` is the camera name in UPPERCASE and `_` in place of spaces and hyphens:
 
   Rotate by 90 degrees clockwise:
@@ -34,3 +34,16 @@ Rotation may require additional resources when enabled as the video has to be de
 - `1` - Rotate by 90 degrees clockwise. This is the default.
 - `2` - Rotate by 90 degrees counter-clockwise.
 - `3` - Rotate by 90 degrees clockwise and flip vertically.
+
+## Rotate snapshots
+
+Same as video rotation, but applies to snapshots only. 
+
+Note: rtsp snapshots are taken from the video stream so this may not be needed if you are already rotating the video.
+
+  ```YAML
+  environment:
+      ..
+      - ROTATE_IMG_CAMNAME=True # Rotates 90º clockwise
+      - ROTATE_IMG_OTHER_NAME=2 # Rotates 90º counter-clockwise
+  ```
