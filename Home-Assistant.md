@@ -21,7 +21,7 @@ Additionally, you can also add your verification code to the text file: `/config
 If you're using the Time-based One-Time Password (TOTP), you can have the bridge generate and enter the verification when needed by setting `TOTP_KEY` to your shared secret/secret key which is provided in the wyze app when setting up TOTP.
 
 ### Still Images/Snapshots
-The add-on should automatically grab a thumbnail for each of your cameras from wyze and save it to `/config/www/cam-name.jpg` which should be accessible at `http://127.0.0.1:8123/local/cam-name.jpg`
+The add-on should automatically grab a thumbnail for each of your cameras from wyze and save it to `/media/wyze/img/cam-name.jpg` which can be accessed using the WebUI: `http://homeassistant.local:5000/img/cam-name.jpg`.
 
 The add-on will use `SNAPSHOT: API` by default which will pull the image from the wyze api once, but you can set `SNAPSHOT: RTSP` if you want it to capture the image directly from the RTSP stream every 180 seconds.
 
