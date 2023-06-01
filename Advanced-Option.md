@@ -46,7 +46,7 @@ MQTT auth and discovery should be automatic in Home Assistant mode - can be disa
 | MQTT_DTOPIC | Optional - Discovery topic for home assistant | homeassistant       |
 
 
-See the [Camera Commands](https://github.com/mrlt8/docker-wyze-bridge/wiki/Camera-Commands) page for commands that can be sent to `wyzebridge/<camera-name>/cmd`.
+See the [Camera Commands](https://github.com/mrlt8/docker-wyze-bridge/wiki/Camera-Commands) page for available topics.
 
 
 ## Custom FFmpeg Commands
