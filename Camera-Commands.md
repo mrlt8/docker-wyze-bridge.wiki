@@ -1,40 +1,162 @@
 **This is a work in progress and feedback would be appreciated**
 
-Send basic command to the camera over the WebUI's API or MQTT:
-
-- API: Make a GET request to `/api/<camera-name>/<command>`
-- MQTT: Publish a command to the topic `wyzebridge/<camera-name>/cmd`
-
+Send basic command to the camera over MQTT or the WebUI's REST API.
 
 Can be disabled with `DISABLE_CONTROL=True`.
 
-Available commands:
+## REST API
 
-| Command                                                           | Description                                         | Response                                                    |
-| ----------------------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------- |
-| take_photo                                                        | Take a photo on the camera                          | 1 for success                                               |
-| get_status_light                                                  | Get status light config                             | 1 = On, 2 = Off                                             |
-| set_status_light_on                                               | Turn on status light                                | 1 for success                                               |
-| set_status_light_off                                              | Turn off status light                               | 1 for success                                               |
-| get_night_vision                                                  | Get night vision                                    | 1 = On, 2 = Off, 3 = Auto                                   |
-| set_night_vision_on                                               | Turn on night vision                                | 1 for success                                               |
-| set_night_vision_off                                              | Turn off night vision                               | 1 for success                                               |
-| set_night_vision_auto                                             | Set night vision to auto                            | 1 for success                                               |
-| get_irled_status                                                  | Get IR/LED status                                   | 1 = On/850nm long range IR, 2 = Off/940 nmm close range IR. |
-| set_irled_on                                                      | Turn on IR/LED                                      | 1 for success                                               |
-| set_irled_off                                                     | Turn off IR/LED                                     | 1 for success                                               |
-| get_camera_time                                                   | Get current timestamp on the camera                 | unix timestamp                                              |
-| set_camera_time                                                   | Set time on the camera using the bridge time        | 1 for success                                               |
-| get_night_switch_condition                                        | Get condition for auto night vision                 | 1 = Dusk, 2 = Dark                                          |
-| set_night_switch_dusk                                             | Set auto night to dusk                              | 1 for success                                               |
-| set_night_switch_dark                                             | Set auto night to dark                              | 1 for success                                               |
-| set_alarm_on                                                      | Turn on siren                                       | 1 for success                                               |
-| set_alarm_off                                                     | Turn off siren                                      | 1 for success                                               |
-| get_alarm_status                                                  | Get siren status                                    | (1,1) =  On, (2,2) = off                                    |
-| set_rotary_up, set_rotary_down, set_rotary_left, set_rotary_right | Rotate camera (small movements)                       | empty response                                              |
-| set_action_up, set_action_down, set_action_left, set_action_right | Rotate camera (max)                                   | 1 for success                                               |
-| reset_rotation                                                    | reset rotation                                      | empty response                                              |
-| get_motion_tagging                                                | get motion tagging config (green box around motion) | 1 = On, 2 = Off                                             |
-| set_motion_tagging_on                                             | set motion tagging on                               | 1 for success                                               |
-| set_motion_tagging_off                                            | set motion tagging off                              | 1 for success                                               |
+- **GET Value**
 
+
+  REQUEST:
+
+  GET `http://<localhost>:5000/api/<cam_name>/<command_topic>`
+
+  RESPONSE:
+  
+  json
+
+- **SET Value**
+
+  REQUEST:
+
+  - GET `http://<localhost>:5000/api/<cam_name>/<command_topic>/<value>`
+  - GET `http://<localhost>:5000/api/<cam_name>/<command_topic>?<key>=<value>`
+  - POST/PUT `http://<localhost>:5000/api/<cam_name>/<command_topic>` 
+    
+    Data for PUT/POST requests can be sent as:
+    
+    - `--data <value>`
+
+    - `--header 'Content-Type: application/json' --data '{"<key>":"<value>"}'`
+    
+    - `--header 'Content-Type: application/x-www-form-urlencoded' --data <key>=<value>`
+
+  RESPONSE:
+  
+  json
+
+## MQTT
+
+- **GET Value**
+
+  PUBLISH TOPIC:
+
+  ```
+  wyzebridge/<cam_name>/<command_topic>/get 
+  ```
+
+  RESPONSE TOPIC:
+
+  ```
+  wyzebridge/<cam_name>/<command_topic>
+  ```
+  
+- **SET Value**
+  
+  PUBLISH TOPIC:
+
+  ```
+  wyzebridge/<cam_name>/<command_topic>/set
+  ```
+
+  RESPONSE TOPIC:
+
+  ```
+  wyzebridge/<cam_name>/<command_topic>
+  ```
+  
+## TOPICS
+
+| GET | SET | Topic           | Description                                                         | Payload                             |
+| --- | --- | --------------- | ------------------------------------------------------------------- | ----------------------------------- |
+| x   |     | status          | Connection status of the camera.                                    | -                                   |
+|     | x   | start           | Start video stream.                                                 | -                                   |
+|     | x   | stop            | Stop video stream.                                                  | -                                   |
+|     | x   | enable          | Enable camera in the bridge.                                        | -                                   |
+|     | x   | disable         | Disable camera in the bridge.                                       | -                                   |
+| x   |     | take_photo      | Take a photo on camera SD card.                                     | -                                   |
+| x   | x   | status_light    | LED status light.                                                   | on/off; 1/2                         |
+| x   | x   | night_vision    | Night vision.                                                       | on/off/auto; 1/2/3                  |
+| x   | x   | irled           | IR/LED: 1/On = 850nm long range IR, 2/Off = 940 nmm close range IR. | on/off; 1/2                         |
+| x   | x   | camera_time     | Get or set time on camera.                                          | -                                   |
+| x   | x   | night_switch    | Condition for auto night vision: 1/on = Dusk, 2/off = Dark.         | on/off; 1/2                         |
+| x   | x   | alarm           | Alarm/siren.                                                        | on/off; 1/2                         |
+| x   |     | start_boa       | Start boa HTTP server. older firmware only.                         | -                                   |
+| x   | x   | pan_cruise      | Pan Scan/Cruise.                                                    | on/off; 1/2                         |
+| x   | x   | motion_tracking | Camera Pans to follow detected motion.                              | on/off; 1/2                         |
+| x   | x   | motion_tagging  | Motion Tagging (green box around motion).                           | on/off; 1/2                         |
+| x   | x   | rtsp            | Native rtsp server. Requires RTSP firmware.                         | on/off; 1/2                         |
+|     | x   | rotary_degree   | Rotate camera by degree.                                            | See [rotary_degree](#rotary_degree) |
+|     | x   | rotary_action   | Rotate camera until stop.                                           | See [rotary_action](#rotary_action) |
+|     | x   | reset_rotation  | Reset rotation.                                                     | -                                   |
+|     | x   | fps             | Set FPS. Mostly seems to adjust shutter speed.                      | -                                   |
+| x   |     | camera_info     | Returns json with all camera parameters.                            | -                                   |
+| x   |     | param_info      | Returns json values by key from `camera_info`.                      | 1-99 (multiple)*                    |
+
+
+## VALUES
+
+The payload value for both REST and MQTT can be one of the following types: 
+
+ - `string`: "on", "off", "auto", "true", "false", a single integer value, or multiple comma-separated integer values. For example, "0,-90" or "1,2,50".
+ - `integer`: Single value. Typically `1` for on, `2` for off, `3` for auto.
+ - `json`: If multiple key-value pairs are set, they will be passed directly to `tutk_protocol` (e.g., `{"horizontal":-90, "vertical":0}`). However, if only one key-value pair is set, the API will use the value without the key (e.g., `{"anything":"auto"}`).
+
+*To pass multiple values, use a comma-separated string. For example, if you want to rotate left you could use the string value "-90,0".
+
+## Pan/Tilt
+
+### rotary_degree
+
+This topic will move the camera by the specified value.
+
+**Predefined Payload Values**
+
+- `left`
+- `right`
+- `up`
+- `down`
+
+**Custom Payload Values**
+This topic supports three parameters:
+
+- `horizontal`: positive values pan right, negative values pan left.
+- `vertical`: positive values tilt up, negative values tilt down.
+- `speed` (optional): Value can be 1-9. Defaults to 5.
+
+**JSON Payload Example:**
+```json
+{"horizontal":-90, "vertical":0} # Pan left
+{"horizontal":90, "vertical":0, "speed":9} # Pan right fast
+```
+
+**String Payload Example:**
+```
+"-90,0" # Pan left
+"90,0,9" # Pan right fast
+```
+
+### rotary_action
+
+This topic will move the camera towards the specified direction until it stops.
+
+**Custom Payload Values**
+This topic supports three parameters:
+
+- `horizontal`: Value can be 0-2. `1` = pan left, `2` = pan right.
+- `vertical`: Value can be 0-2. `1` = tilt up, `2` = tilt down.
+- `speed` (optional): Value can be 1-9. Defaults to 5.
+
+**JSON Payload Example:**
+```json
+{"horizontal":1, "vertical":0} # Pan left
+{"horizontal":2, "vertical":0, "speed":9} # Pan right fast
+```
+
+**String Payload Example:**
+```
+"1,0" # Pan left
+"2,0,9" # Pan right fast
+```
