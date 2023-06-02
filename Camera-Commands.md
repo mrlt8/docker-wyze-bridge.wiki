@@ -69,31 +69,32 @@ Can be disabled with `DISABLE_CONTROL=True`.
   
 ## TOPICS
 
-| GET | SET | Topic           | Description                                                         | Payload                             |
-| --- | --- | --------------- | ------------------------------------------------------------------- | ----------------------------------- |
-| x   |     | status          | Connection status of the camera.                                    | -                                   |
-|     | x   | start           | Start video stream.                                                 | -                                   |
-|     | x   | stop            | Stop video stream.                                                  | -                                   |
-|     | x   | enable          | Enable camera in the bridge.                                        | -                                   |
-|     | x   | disable         | Disable camera in the bridge.                                       | -                                   |
-| x   |     | take_photo      | Take a photo on camera SD card.                                     | -                                   |
-| x   | x   | status_light    | LED status light.                                                   | on/off; 1/2                         |
-| x   | x   | night_vision    | Night vision.                                                       | on/off/auto; 1/2/3                  |
-| x   | x   | irled           | IR/LED: 1/On = 850nm long range IR, 2/Off = 940 nmm close range IR. | on/off; 1/2                         |
-| x   | x   | camera_time     | Get or set time on camera.                                          | -                                   |
-| x   | x   | night_switch    | Condition for auto night vision: 1/on = Dusk, 2/off = Dark.         | on/off; 1/2                         |
-| x   | x   | alarm           | Alarm/siren.                                                        | on/off; 1/2                         |
-| x   |     | start_boa       | Start boa HTTP server. older firmware only.                         | -                                   |
-| x   | x   | pan_cruise      | Pan Scan/Cruise.                                                    | on/off; 1/2                         |
-| x   | x   | motion_tracking | Camera Pans to follow detected motion.                              | on/off; 1/2                         |
-| x   | x   | motion_tagging  | Motion Tagging (green box around motion).                           | on/off; 1/2                         |
-| x   | x   | rtsp            | Native rtsp server. Requires RTSP firmware.                         | on/off; 1/2                         |
-|     | x   | rotary_degree   | Rotate camera by degree.                                            | See [rotary_degree](#rotary_degree) |
-|     | x   | rotary_action   | Rotate camera until stop.                                           | See [rotary_action](#rotary_action) |
-|     | x   | reset_rotation  | Reset rotation.                                                     | -                                   |
-|     | x   | fps             | Set FPS. Mostly seems to adjust shutter speed.                      | -                                   |
-| x   |     | camera_info     | Returns json with all camera parameters.                            | -                                   |
-| x   |     | param_info      | Returns json values by key from `camera_info`.                      | 1-99 (multiple)*                    |
+| GET | SET | Topic           | Description                                                         | Payload                                     |
+| --- | --- | --------------- | ------------------------------------------------------------------- | ------------------------------------------- |
+| x   |     | status          | Connection status of the camera.                                    | -                                           |
+|     | x   | start           | Start video stream.                                                 | -                                           |
+|     | x   | stop            | Stop video stream.                                                  | -                                           |
+|     | x   | enable          | Enable camera in the bridge.                                        | -                                           |
+|     | x   | disable         | Disable camera in the bridge.                                       | -                                           |
+| x   |     | take_photo      | Take a photo on camera SD card.                                     | -                                           |
+| x   | x   | status_light    | LED status light.                                                   | on/off or 1/2                               |
+| x   | x   | night_vision    | Night vision.                                                       | on/off/auto or 1/2/3                        |
+| x   | x   | irled           | IR/LED: 1/On = 850nm long range IR, 2/Off = 940 nmm close range IR. | on/off or 1/2                               |
+| x   | x   | camera_time     | Get or set time on camera.                                          | -                                           |
+| x   | x   | night_switch    | Condition for auto night vision: 1/on = Dusk, 2/off = Dark.         | on/off or 1/2                               |
+| x   | x   | alarm           | Alarm/siren.                                                        | on/off or 1/2                               |
+| x   |     | start_boa       | Start boa HTTP server. older firmware only.                         | -                                           |
+| x   | x   | pan_cruise      | Pan Scan/Cruise.                                                    | on/off or 1/2                               |
+| x   | x   | motion_tracking | Camera Pans to follow detected motion.                              | on/off or 1/2                               |
+| x   | x   | motion_tagging  | Motion Tagging (green box around motion).                           | on/off or 1/2                               |
+| x   | x   | rtsp            | Native rtsp server. Requires RTSP firmware.                         | on/off or 1/2                               |
+|     | x   | rotary_degree   | Rotate camera by degree.                                            | See [rotary_degree](#rotary_degree)         |
+|     | x   | rotary_action   | Rotate camera until stop.                                           | See [rotary_action](#rotary_action)         |
+|     | x   | reset_rotation  | Reset rotation.                                                     | -                                           |
+|     | x   | fps             | Set FPS. Mostly seems to adjust shutter speed.                      | -                                           |
+| x   |     | battery         | Returns json with battery info.                                     | -                                           |
+| x   |     | camera_info     | Returns json with camera parameters 1-99.                           | -                                           |
+| x   |     | param_info      | Returns json values by key from `camera_info`.                      | (multiple)* 1-124/155 depending on firmware |
 
 
 ## VALUES
