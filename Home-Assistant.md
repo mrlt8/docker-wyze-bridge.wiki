@@ -82,7 +82,18 @@ Available options:
 
 ### MediaMTX
 
-[MediaMTX](https://github.com/aler9/mediamtx/blob/main/mediamtx.yml) options can be customized by entering each customization into `MEDIA_MTX`, e.g. use `paths_all_readuser=123` for `paths: all: readuser:123`.
+[MediaMTX](https://github.com/aler9/mediamtx/blob/main/mediamtx.yml) options can be customized by entering each customization into `MEDIAMTX`, e.g. use `paths_all_readuser=123` for `paths: all: readuser:123`.
+
+UI config:
+```
+paths_all_readuser=123
+```
+
+YAML config:
+```yaml
+MEDIAMTX: 
+  - paths_all_readuser=123
+```
 
 
 # Adding Cameras
