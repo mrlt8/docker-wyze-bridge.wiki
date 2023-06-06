@@ -116,7 +116,18 @@ environment:
 ```
 
 * 🏠 For Home Assistant:
-  Enter each customization into `MEDIA_MTX`, e.g. use `paths_all_readusers=123` for `paths: all: readuser:123`.
+  Enter each customization into `MEDIAMTX`, e.g. use `paths_all_readuser=123` for `paths: all: readuser:123`.
+
+  UI config:
+  ```
+  paths_all_readuser=123
+  ```
+
+  YAML config:
+  ```yaml
+  MEDIAMTX: 
+    - paths_all_readuser=123
+```
 
 
 ## Offline camera IFTTT webhook
