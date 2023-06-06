@@ -127,7 +127,7 @@ environment:
   ```yaml
   MEDIAMTX: 
     - paths_all_readuser=123
-```
+  ```
 
 
 ## Offline camera IFTTT webhook
