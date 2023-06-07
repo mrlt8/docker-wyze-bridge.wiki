@@ -172,7 +172,11 @@ environment options:
 
 * `FRESH_DATA` (bool) Remove local cache and pull new data from wyze servers.
 
-* `LOG_FILE` (bool) Write log file to `/logs/debug.log`.
+* `LOG_LEVEL` (debug|info|warning|error) Adjust the logging level.
+* 
+* `LOG_TIME` (bool) Add timestamps to the log output.
+
+* `LOG_FILE` (bool) Write log file to `/logs/debug.log` or `/config/wyze-bridge/logs/` in Home Assistant.
 
 * `URI_SEPARATOR` (-|_|#) Customize the separator used to replace spaces in the URI; available values are `-`, `_`, or use `#` to remove spaces.
 
@@ -181,8 +185,6 @@ environment options:
 * `IGNORE_OFFLINE` (bool) Ignore offline cameras until container restarts.
 
 * `OFFLINE_TIME` (int) Customize the sleep time when a camera is offline. Default: `10`
-
-* `DEBUG_LEVEL` (debug|info|warning|error) Adjust the debug level.
 
 * `MTX_READTIMEOUT` (str) Adjust the max number of seconds of missing frames allowed before a stream is restarted. Be sure to include the s after the number. Default: `20s`
 
