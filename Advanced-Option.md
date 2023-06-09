@@ -1,6 +1,3 @@
-
-**WYZE_EMAIL** and **WYZE_PASSWORD** are the only two required environment variables.
-
 **The following are all optional.**
 
 * [Audio](https://github.com/mrlt8/docker-wyze-bridge/wiki/Camera-Audio)
