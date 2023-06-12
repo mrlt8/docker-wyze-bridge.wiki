@@ -69,32 +69,34 @@ Can be disabled with `DISABLE_CONTROL=True`.
   
 ## TOPICS
 
-| GET | SET | Topic           | Description                                                         | Payload                                     |
-| --- | --- | --------------- | ------------------------------------------------------------------- | ------------------------------------------- |
-| x   |     | status          | Connection status of the camera.                                    | -                                           |
-|     | x   | start           | Start video stream.                                                 | -                                           |
-|     | x   | stop            | Stop video stream.                                                  | -                                           |
-|     | x   | enable          | Enable camera in the bridge.                                        | -                                           |
-|     | x   | disable         | Disable camera in the bridge.                                       | -                                           |
-| x   |     | take_photo      | Take a photo on camera SD card.                                     | -                                           |
-| x   | x   | status_light    | LED status light.                                                   | on/off or 1/2                               |
-| x   | x   | night_vision    | Night vision.                                                       | on/off/auto or 1/2/3                        |
-| x   | x   | irled           | IR/LED: 1/On = 850nm long range IR, 2/Off = 940 nmm close range IR. | on/off or 1/2                               |
-| x   | x   | camera_time     | Get or set time on camera.                                          | -                                           |
-| x   | x   | night_switch    | Condition for auto night vision: 1/on = Dusk, 2/off = Dark.         | on/off or 1/2                               |
-| x   | x   | alarm           | Alarm/siren.                                                        | on/off or 1/2                               |
-| x   |     | start_boa       | Start boa HTTP server. older firmware only.                         | -                                           |
-| x   | x   | pan_cruise      | Pan Scan/Cruise.                                                    | on/off or 1/2                               |
-| x   | x   | motion_tracking | Camera Pans to follow detected motion.                              | on/off or 1/2                               |
-| x   | x   | motion_tagging  | Motion Tagging (green box around motion).                           | on/off or 1/2                               |
-| x   | x   | rtsp            | Native rtsp server. Requires RTSP firmware.                         | on/off or 1/2                               |
-|     | x   | rotary_degree   | Rotate camera by degree.                                            | See [rotary_degree](#rotary_degree)         |
-|     | x   | rotary_action   | Rotate camera until stop.                                           | See [rotary_action](#rotary_action)         |
-|     | x   | reset_rotation  | Reset rotation.                                                     | -                                           |
-|     | x   | fps             | Set FPS. Mostly seems to adjust shutter speed.                      | -                                           |
-| x   |     | battery         | Returns json with battery info.                                     | -                                           |
-| x   |     | camera_info     | Returns json with camera parameters 1-99.                           | -                                           |
-| x   |     | param_info      | Returns json values by key from `camera_info`.                      | (multiple)* 1-124/155 depending on firmware |
+| GET | SET | Topic           | Description                                                           | Payload                                     |
+| --- | --- | --------------- | --------------------------------------------------------------------- | ------------------------------------------- |
+| x   |     | status          | Connection status of the camera.                                      | -                                           |
+|     | x   | start           | Start video stream.                                                   | -                                           |
+|     | x   | stop            | Stop video stream.                                                    | -                                           |
+|     | x   | enable          | Enable camera in the bridge.                                          | -                                           |
+|     | x   | disable         | Disable camera in the bridge.                                         | -                                           |
+| x   |     | take_photo      | Take a photo on camera SD card.                                       | -                                           |
+| x   | x   | status_light    | LED status light.                                                     | on/off or 1/2                               |
+| x   | x   | night_vision    | Night vision.                                                         | on/off/auto or 1/2/3                        |
+| x   | x   | irled           | IR/LED: 1/On = 850nm long range IR, 2/Off = 940 nmm close range IR.   | on/off or 1/2                               |
+| x   | x   | camera_time     | Get or set time on camera.                                            | -                                           |
+| x   | x   | night_switch    | Condition for auto night vision: 1/on = Dusk, 2/off = Dark.           | on/off or 1/2                               |
+| x   | x   | alarm           | Alarm/siren.                                                          | on/off or 1/2                               |
+| x   |     | start_boa       | Start boa HTTP server. older firmware only.                           | -                                           |
+| x   | x   | pan_cruise      | Pan scan/cruise. Automatically scan an area and pause at waypoints.   | on/off or 1/2                               |
+| x   | x   | cruise_points   | List of cruise/waypoints points for pan scan. *payload MUST be json.* | See [cruise_points](#cruise_points)         |
+| x   | x   | ptz_position    | Vertical/horizontal angle.                                            | See [ptz_position](#ptz_position)           |
+|     | x   | rotary_degree   | Rotate camera by degree.                                              | See [rotary_degree](#rotary_degree)         |
+|     | x   | rotary_action   | Rotate camera until stop.                                             | See [rotary_action](#rotary_action)         |
+| x   | x   | motion_tracking | Camera Pans to follow detected motion.                                | on/off or 1/2                               |
+| x   | x   | motion_tagging  | Motion Tagging (green box around motion).                             | on/off or 1/2                               |
+| x   | x   | rtsp            | Native rtsp server. Requires RTSP firmware.                           | on/off or 1/2                               |
+|     | x   | reset_rotation  | Reset rotation.                                                       | -                                           |
+|     | x   | fps             | Set FPS. Mostly seems to adjust shutter speed.                        | -                                           |
+| x   |     | battery         | Returns json with battery info.                                       | -                                           |
+| x   |     | camera_info     | Returns json with camera parameters 1-99.                             | -                                           |
+| x   |     | param_info      | Returns json values by key from `camera_info`.                        | (multiple)* 1-124/155 depending on firmware |
 
 
 ## VALUES
@@ -108,6 +110,26 @@ The payload value for both REST and MQTT can be one of the following types:
 *To pass multiple values, use a comma-separated string. For example, if you want to rotate left you could use the string value "-90,0".
 
 ## Pan/Tilt
+
+### ptz_position
+
+This topic will move the camera to a specific angle.
+
+**Custom Payload Values**
+This topic supports two parameters:
+
+- `vertical`: Degrees of the angle. Can be 0-40. 
+- `horizontal`: Degrees of the angle. Can be 0-350. 
+
+**JSON Payload Example:**
+```json
+{"vertical":20,"horizontal":150} 
+```
+
+**String Payload Example:**
+```
+"20,150"
+```
 
 ### rotary_degree
 
@@ -160,4 +182,38 @@ This topic supports three parameters:
 ```
 "1,0" # Pan left
 "2,0,9" # Pan right fast
+```
+
+### cruise_points
+
+This topic will set the individual cruise points/waypoints for pan scan.
+
+Payload MUST json.
+
+Payload should contain a list of waypoints:
+
+    Each waypoint supports four parameters:
+
+    - `vertical`: Degrees of the angle. Can be 0-40. 
+    - `horizontal`: Degrees of the angle. Can be 0-350. 
+    - `time`: seconds to wait. can be 10-255. Defaults to 10.
+    - `blank`: isBlankPst? Can be 0 or 1. Typically 0.
+
+
+**JSON Payload Example:**
+```json
+[
+  {"vertical":20,"horizontal":50,"time":20},
+  {"vertical":20,"horizontal":150} # Will pause for the default time if not set.
+]
+```
+
+With default wait time for all points:
+```json
+{"points":[
+  {"vertical": "10", "horizontal": "50"},
+  {"vertical": "10", "horizontal": "150"},
+  {"vertical": "10", "horizontal": "250"}
+  ],
+  "wait_time":"15"}
 ```
