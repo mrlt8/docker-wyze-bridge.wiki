@@ -198,7 +198,7 @@ This topic supports three parameters:
 
 This topic will set the individual cruise points/waypoints for pan scan.
 
-Payload MUST json.
+Payload MUST be json.
 
 Payload should contain a list of waypoints:
 
@@ -221,10 +221,9 @@ Payload should contain a list of waypoints:
 
 With default wait time for all points:
 ```json
-{"points":[
+{"wait_time":"15","points":[
   {"vertical": "10", "horizontal": "50"},
   {"vertical": "10", "horizontal": "150"},
   {"vertical": "10", "horizontal": "250"}
-  ],
-  "wait_time":"15"}
+  ]}
 ```
