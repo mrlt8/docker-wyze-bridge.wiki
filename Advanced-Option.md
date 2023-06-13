@@ -170,7 +170,7 @@ environment options:
 * `FRESH_DATA` (bool) Remove local cache and pull new data from wyze servers.
 
 * `LOG_LEVEL` (debug|info|warning|error) Adjust the logging level.
-* 
+ 
 * `LOG_TIME` (bool) Add timestamps to the log output.
 
 * `LOG_FILE` (bool) Write log file to `/logs/debug.log` or `/config/wyze-bridge/logs/` in Home Assistant.
