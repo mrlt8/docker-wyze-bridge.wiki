@@ -9,6 +9,18 @@
 * [BOA HTTP Server/Motion Alerts](https://github.com/mrlt8/docker-wyze-bridge/wiki/Boa-HTTP-Server)
 
 
+## Persistent Connection
+
+The bridge will establish a connection with each camera as needed, and automatically disconnect when the client terminates the connection. 
+
+However, if there is a specific requirement to maintain a persistent connection with the cameras at all times, you can achieve this by setting the `ON_DEMAND` parameter to `False`. By doing so, the Bridge system will continuously maintain a connection with the cameras, regardless of client activity.
+
+```yaml
+- ON_DEMAND=False
+```
+
+Please note that enabling a persistent connection may result in increased wifi activity and system resource usage.
+
 ## Snapshot/Still Images
 
 * `SNAPSHOT=API` Will run ONCE at startup and will grab a *high-quality* thumbnail from the wyze api and save it to `/img/cam-name.jpg` on docker installs or `/config/www/cam-name.jpg` in Home Assistant mode.
