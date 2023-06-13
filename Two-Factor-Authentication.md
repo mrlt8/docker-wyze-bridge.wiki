@@ -1,5 +1,19 @@
 Two-factor authentication is supported and will automatically be detected, however additional steps are required to enter your verification code.
 
+# Wyze API Key/ID
+
+Starting with v2.3.0, two-factor authentication can be skipped entirely by setting the `API_KEY` and `API_ID`.
+
+```YAML
+environment:
+    - API_ID=My-Unique-App-ID-From-WYZE
+    - API_KEY=MySecretKeyFromWyze
+```
+
+See the official support page for generating your key and ID: https://support.wyze.com/hc/en-us/articles/16129834216731
+
+Note: the key and ID are unique to a single account, so you will need to generate a new set for each account.
+
 # WebUI
 
 Starting with v1.8.7, visiting the WebUI should give you a form where you can submit your 2FA code.
