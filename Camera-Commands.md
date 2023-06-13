@@ -128,7 +128,7 @@ This topic supports two parameters:
 
 **String Payload Example:**
 ```
-"20,150"
+"20,150" # vertical value must be first
 ```
 
 ### rotary_degree
