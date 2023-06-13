@@ -116,6 +116,7 @@ The payload value for both REST and MQTT can be one of the following types:
 This topic will move the camera to a specific angle.
 
 **Custom Payload Values**
+
 This topic supports two parameters:
 
 - `vertical`: Degrees of the angle. Can be 0-40. 
@@ -127,8 +128,11 @@ This topic supports two parameters:
 ```
 
 **String Payload Example:**
+
+note: vertical value must be first
+
 ```
-"20,150" # vertical value must be first
+"20,150"
 ```
 
 ### rotary_degree
@@ -143,6 +147,7 @@ This topic will move the camera by the specified value.
 - `down`
 
 **Custom Payload Values**
+
 This topic supports three parameters:
 
 - `horizontal`: positive values pan right, negative values pan left.
@@ -150,12 +155,14 @@ This topic supports three parameters:
 - `speed` (optional): Value can be 1-9. Defaults to 5.
 
 **JSON Payload Example:**
+
 ```json
 {"horizontal":-90, "vertical":0} # Pan left
 {"horizontal":90, "vertical":0, "speed":9} # Pan right fast
 ```
 
 **String Payload Example:**
+
 ```
 "-90,0" # Pan left
 "90,0,9" # Pan right fast
@@ -166,6 +173,7 @@ This topic supports three parameters:
 This topic will move the camera towards the specified direction until it stops.
 
 **Custom Payload Values**
+
 This topic supports three parameters:
 
 - `horizontal`: Value can be 0-2. `1` = pan left, `2` = pan right.
@@ -173,12 +181,14 @@ This topic supports three parameters:
 - `speed` (optional): Value can be 1-9. Defaults to 5.
 
 **JSON Payload Example:**
+
 ```json
 {"horizontal":1, "vertical":0} # Pan left
 {"horizontal":2, "vertical":0, "speed":9} # Pan right fast
 ```
 
 **String Payload Example:**
+
 ```
 "1,0" # Pan left
 "2,0,9" # Pan right fast
@@ -201,6 +211,7 @@ Payload should contain a list of waypoints:
 
 
 **JSON Payload Example:**
+
 ```json
 [
   {"vertical":20,"horizontal":50,"time":20},
