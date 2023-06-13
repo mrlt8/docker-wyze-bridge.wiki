@@ -176,8 +176,7 @@ WebRTC should work automatically in Home Assistant mode, however, some additiona
 
 ## Advanced Options
 
-**WYZE_EMAIL** and **WYZE_PASSWORD** are the only two required environment variables.
-
+* [Persistent connection](https://github.com/mrlt8/docker-wyze-bridge/wiki/Advanced-Option#persistent-connection)
 * [Audio](https://github.com/mrlt8/docker-wyze-bridge/wiki/Camera-Audio)
 * [Bitrate and Resolution](https://github.com/mrlt8/docker-wyze-bridge/wiki/Camera-Bitrate-and-Resolution)
 * [Camera Substreams](https://github.com/mrlt8/docker-wyze-bridge/wiki/Camera-Substreams)
