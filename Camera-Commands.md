@@ -76,6 +76,7 @@ Can be disabled with `DISABLE_CONTROL=True`.
 |     | x   | stop            | Stop video stream.                                                    | -                                           |
 |     | x   | enable          | Enable camera in the bridge.                                          | -                                           |
 |     | x   | disable         | Disable camera in the bridge.                                         | -                                           |
+|     | x   | power           | Send power command to the camera via Wyze Cloud API (`run_action`).   | on/off/restart                              |
 | x   |     | take_photo      | Take a photo on camera SD card.                                       | -                                           |
 | x   | x   | status_light    | LED status light.                                                     | on/off or 1/2                               |
 | x   | x   | night_vision    | Night vision.                                                         | on/off/auto or 1/2/3                        |
@@ -93,7 +94,8 @@ Can be disabled with `DISABLE_CONTROL=True`.
 | x   | x   | motion_tagging  | Motion Tagging (green box around motion).                             | on/off or 1/2                               |
 | x   | x   | rtsp            | Native rtsp server. Requires RTSP firmware.                           | on/off or 1/2                               |
 |     | x   | reset_rotation  | Reset rotation.                                                       | -                                           |
-|     | x   | fps             | Set FPS. Mostly seems to adjust shutter speed.                        | -                                           |
+|     | x   | fps             | Change FPS. Mostly seems to adjust shutter speed.                     | int                                         |
+|     | x   | bitrate         | Change bitrate/quality of stream.                                     | int                                         |
 | x   |     | battery         | Returns json with battery info.                                       | -                                           |
 | x   |     | camera_info     | Returns json with camera parameters 1-99.                             | -                                           |
 | x   |     | param_info      | Returns json values by key from `camera_info`.                        | (multiple)* 1-124/155 depending on firmware |
