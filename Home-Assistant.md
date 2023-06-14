@@ -79,6 +79,7 @@ Available options:
 - `ROTATE` - rotate video ([rotation options](https://github.com/mrlt8/docker-wyze-bridge/wiki/Doorbell-and-Camera-Rotation#rotate-cameras))
 - `ROTATE_IMG` - rotate snapshots.
 - `SUBSTREAM` - enable high/low substream for this camera if supported.
+- `SUB_QUALITY` - Adjust the quality for this substream only.
 
 ### MediaMTX
 
