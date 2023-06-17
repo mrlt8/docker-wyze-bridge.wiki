@@ -4,79 +4,13 @@ Send basic command to the camera over MQTT or the WebUI's REST API.
 
 Can be disabled with `DISABLE_CONTROL=True`.
 
-## REST API
 
-- **GET Value**
-
-
-  REQUEST:
-
-  GET `http://<localhost>:5000/api/<cam_name>/<command_topic>`
-
-  RESPONSE:
-  
-  json
-
-- **SET Value**
-
-  REQUEST:
-
-  - GET `http://<localhost>:5000/api/<cam_name>/<command_topic>/<value>`
-  - GET `http://<localhost>:5000/api/<cam_name>/<command_topic>?<key>=<value>`
-  - POST/PUT `http://<localhost>:5000/api/<cam_name>/<command_topic>` 
-    
-    Data for PUT/POST requests can be sent as:
-    
-    - `--data <value>`
-
-    - `--header 'Content-Type: application/json' --data '{"<key>":"<value>"}'`
-    
-    - `--header 'Content-Type: application/x-www-form-urlencoded' --data <key>=<value>`
-
-  RESPONSE:
-  
-  json
-
-## MQTT
-
-- **GET Value**
-
-  PUBLISH TOPIC:
-
-  ```
-  wyzebridge/<cam_name>/<command_topic>/get 
-  ```
-
-  RESPONSE TOPIC:
-
-  ```
-  wyzebridge/<cam_name>/<command_topic>
-  ```
-  
-- **SET Value**
-  
-  PUBLISH TOPIC:
-
-  ```
-  wyzebridge/<cam_name>/<command_topic>/set
-  ```
-
-  RESPONSE TOPIC:
-
-  ```
-  wyzebridge/<cam_name>/<command_topic>
-  ```
-  
 ## TOPICS
 
 | GET | SET | Topic           | Description                                                           | Payload                                     |
 | --- | --- | --------------- | --------------------------------------------------------------------- | ------------------------------------------- |
-| x   |     | status          | Connection status of the camera.                                      | -                                           |
-|     | x   | start           | Start video stream.                                                   | -                                           |
-|     | x   | stop            | Stop video stream.                                                    | -                                           |
-|     | x   | enable          | Enable camera in the bridge.                                          | -                                           |
-|     | x   | disable         | Disable camera in the bridge.                                         | -                                           |
-|     | x   | power           | Send power command to the camera via Wyze Cloud API (`run_action`).   | on/off/restart                              |
+| x   | x   | state           | Local stream from the camera.                                         | start/stop/enable/disable                   |
+| x   | x   | power           | Power switch on camera. Sent via Wyze Cloud API (`run_action`).       | on/off/restart                              |
 | x   |     | take_photo      | Take a photo on camera SD card.                                       | -                                           |
 | x   | x   | status_light    | LED status light.                                                     | on/off or 1/2                               |
 | x   | x   | night_vision    | Night vision.                                                         | on/off/auto or 1/2/3                        |
@@ -101,11 +35,11 @@ Can be disabled with `DISABLE_CONTROL=True`.
 | x   |     | param_info      | Returns json values by key from `camera_info`.                        | (multiple)* 1-124/155 depending on firmware |
 
 
-## VALUES
+## PAYLOAD
 
 The payload value for both REST and MQTT can be one of the following types: 
 
- - `string`: "on", "off", "auto", "true", "false", a single integer value, or multiple comma-separated integer values. For example, "0,-90" or "1,2,50".
+ - `string`: `on`, `off`, `auto`, `true`, `false`, a single integer value, or multiple comma-separated integer values. For example, `0,-90` or `1,2,50`.
  - `integer`: Single value. Typically `1` for on, `2` for off, `3` for auto.
  - `json`: If multiple key-value pairs are set, they will be passed directly to `tutk_protocol` (e.g., `{"horizontal":-90, "vertical":0}`). However, if only one key-value pair is set, the API will use the value without the key (e.g., `{"anything":"auto"}`).
 
@@ -159,15 +93,21 @@ This topic supports three parameters:
 **JSON Payload Example:**
 
 ```json
-{"horizontal":-90, "vertical":0} # Pan left
-{"horizontal":90, "vertical":0, "speed":9} # Pan right fast
+# Pan left:
+{"horizontal":-90, "vertical":0} 
+
+# Pan right fast:
+{"horizontal":90, "vertical":0, "speed":9} 
 ```
 
 **String Payload Example:**
 
 ```
-"-90,0" # Pan left
-"90,0,9" # Pan right fast
+# Pan left:
+-90,0 
+
+# Pan right fast:
+90,0,9 
 ```
 
 ### rotary_action
@@ -185,31 +125,37 @@ This topic supports three parameters:
 **JSON Payload Example:**
 
 ```json
-{"horizontal":1, "vertical":0} # Pan left
-{"horizontal":2, "vertical":0, "speed":9} # Pan right fast
+# Pan left:
+{"horizontal":1, "vertical":0} 
+
+# Pan right fast:
+{"horizontal":2, "vertical":0, "speed":9} 
 ```
 
 **String Payload Example:**
 
 ```
-"1,0" # Pan left
-"2,0,9" # Pan right fast
+# Pan left:
+1,0 
+
+# Pan right fast:
+2,0,9 
 ```
 
 ### cruise_points
 
 This topic will set the individual cruise points/waypoints for pan scan.
 
-Payload MUST be json.
+- Payload MUST be json.
 
-Payload should contain a list of waypoints:
+- Payload should contain a `list` of waypoints.
+  
+ Each waypoint supports four parameters:
 
-    Each waypoint supports four parameters:
-
-    - `vertical`: Degrees of the angle. Can be 0-40. 
-    - `horizontal`: Degrees of the angle. Can be 0-350. 
-    - `time`: seconds to wait. can be 10-255. Defaults to 10.
-    - `blank`: isBlankPst? Can be 0 or 1. Typically 0.
+  - `vertical`: Degrees of the angle. Can be 0-40. 
+  - `horizontal`: Degrees of the angle. Can be 0-350. 
+  - `time`: seconds to wait. can be 10-255. Defaults to 10.
+  - `blank`: isBlankPst? Can be 0 or 1. Typically 0.
 
 
 **JSON Payload Example:**
@@ -217,7 +163,7 @@ Payload should contain a list of waypoints:
 ```json
 [
   {"vertical":20,"horizontal":50,"time":20},
-  {"vertical":20,"horizontal":150} # Will pause for the default time if not set.
+  {"vertical":20,"horizontal":150} // Will pause for the default time if not set.
 ]
 ```
 
@@ -227,5 +173,74 @@ With default wait time for all points:
   {"vertical": "10", "horizontal": "50"},
   {"vertical": "10", "horizontal": "150"},
   {"vertical": "10", "horizontal": "250"}
-  ]}
+]}
 ```
+
+## REST API
+
+- **GET Value**
+
+
+  REQUEST:
+
+  GET `http://<localhost>:5000/api/<cam_name>/<command_topic>`
+
+  RESPONSE:
+  
+  json
+
+- **SET Value**
+
+  REQUEST:
+
+  - GET `http://<localhost>:5000/api/<cam_name>/<command_topic>/<payload>`
+  - GET `http://<localhost>:5000/api/<cam_name>/<command_topic>?<key>=<payload>`
+  - POST/PUT `http://<localhost>:5000/api/<cam_name>/<command_topic>` 
+    
+    Data for PUT/POST requests can be sent as:
+    
+    - `--data <payload>`
+
+    - `--header 'Content-Type: application/json' --data '{"<key>":"<payload>"}'`
+    
+    - `--header 'Content-Type: application/x-www-form-urlencoded' --data <key>=<payload>`
+
+  RESPONSE:
+  
+  json
+
+## MQTT
+
+- **GET Value**
+
+  PUBLISH TOPIC:
+
+  ```
+  wyzebridge/<cam_name>/<command_topic>/get 
+  ```
+
+  PAYLOAD:
+  NOT Required
+
+  RESPONSE TOPIC:
+
+  ```
+  wyzebridge/<cam_name>/<command_topic>
+  ```
+  
+- **SET Value**
+  
+  PUBLISH TOPIC:
+
+  ```
+  wyzebridge/<cam_name>/<command_topic>/set
+  ```
+  PAYLOAD:
+  Required
+
+  RESPONSE TOPIC:
+
+  ```
+  wyzebridge/<cam_name>/<command_topic>
+  ```
+  
