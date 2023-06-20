@@ -7,32 +7,32 @@ Can be disabled with `DISABLE_CONTROL=True`.
 
 ## TOPICS
 
-| GET | SET | Topic           | Description                                                           | Payload                                     |
-| --- | --- | --------------- | --------------------------------------------------------------------- | ------------------------------------------- |
-| x   | x   | state           | Local stream from the camera.                                         | start/stop/enable/disable                   |
-| x   | x   | power           | Power switch on camera. Sent via Wyze Cloud API (`run_action`).       | on/off/restart                              |
-| x   |     | take_photo      | Take a photo on camera SD card.                                       | -                                           |
-| x   | x   | status_light    | LED status light.                                                     | on/off or 1/2                               |
-| x   | x   | night_vision    | Night vision.                                                         | on/off/auto or 1/2/3                        |
-| x   | x   | irled           | IR/LED: 1/On = 850nm long range IR, 2/Off = 940 nmm close range IR.   | on/off or 1/2                               |
-| x   | x   | camera_time     | Get or set time on camera.                                            | -                                           |
-| x   | x   | night_switch    | Condition for auto night vision: 1/on = Dusk, 2/off = Dark.           | on/off or 1/2                               |
-| x   | x   | alarm           | Alarm/siren.                                                          | on/off or 1/2                               |
-| x   |     | start_boa       | Start boa HTTP server. older firmware only.                           | -                                           |
-| x   | x   | pan_cruise      | Pan scan/cruise. Automatically scan an area and pause at waypoints.   | on/off or 1/2                               |
-| x   | x   | cruise_points   | List of cruise/waypoints points for pan scan. *payload MUST be json.* | See [cruise_points](#cruise_points)         |
-| x   | x   | ptz_position    | Vertical/horizontal angle.                                            | See [ptz_position](#ptz_position)           |
-|     | x   | rotary_degree   | Rotate camera by degree.                                              | See [rotary_degree](#rotary_degree)         |
-|     | x   | rotary_action   | Rotate camera until stop.                                             | See [rotary_action](#rotary_action)         |
-| x   | x   | motion_tracking | Camera Pans to follow detected motion.                                | on/off or 1/2                               |
-| x   | x   | motion_tagging  | Motion Tagging (green box around motion).                             | on/off or 1/2                               |
-| x   | x   | rtsp            | Native rtsp server. Requires RTSP firmware.                           | on/off or 1/2                               |
-|     | x   | reset_rotation  | Reset rotation.                                                       | -                                           |
-|     | x   | fps             | Change FPS. Mostly seems to adjust shutter speed.                     | int                                         |
-|     | x   | bitrate         | Change bitrate/quality of stream.                                     | int                                         |
-| x   |     | battery         | Returns json with battery info.                                       | -                                           |
-| x   |     | camera_info     | Returns json with camera parameters 1-99.                             | -                                           |
-| x   |     | param_info      | Returns json values by key from `camera_info`.                        | (multiple)* 1-124/155 depending on firmware |
+| GET | SET | Topic           | Description                                                               | Payload                                     |
+| --- | --- | --------------- | ------------------------------------------------------------------------- | ------------------------------------------- |
+| x   | x   | state           | Local stream state of the camera.                                         | start/stop/enable/disable                   |
+| x   | x   | power           | Power switch state of the camera. Sent via Wyze Cloud API (`run_action`). | on/off/restart                              |
+| x   |     | take_photo      | Take a photo on camera SD card.                                           | -                                           |
+| x   | x   | status_light    | LED status light.                                                         | on/off or 1/2                               |
+| x   | x   | night_vision    | Night vision.                                                             | on/off/auto or 1/2/3                        |
+| x   | x   | irled           | IR/LED: 1/On = 850nm long range IR, 2/Off = 940 nmm close range IR.       | on/off or 1/2                               |
+| x   | x   | camera_time     | Get or set time on camera.                                                | -                                           |
+| x   | x   | night_switch    | Condition for auto night vision: 1/on = Dusk, 2/off = Dark.               | on/off or 1/2                               |
+| x   | x   | alarm           | Alarm/siren.                                                              | on/off or 1/2                               |
+| x   |     | start_boa       | Start boa HTTP server. older firmware only.                               | -                                           |
+| x   | x   | pan_cruise      | Pan scan/cruise. Automatically scan an area and pause at waypoints.       | on/off or 1/2                               |
+| x   | x   | cruise_points   | List of cruise/waypoints points for pan scan. *payload MUST be json.*     | See [cruise_points](#cruise_points)         |
+| x   | x   | ptz_position    | Vertical/horizontal angle.                                                | See [ptz_position](#ptz_position)           |
+|     | x   | rotary_degree   | Rotate camera by degree.                                                  | See [rotary_degree](#rotary_degree)         |
+|     | x   | rotary_action   | Rotate camera until stop.                                                 | See [rotary_action](#rotary_action)         |
+| x   | x   | motion_tracking | Camera Pans to follow detected motion.                                    | on/off or 1/2                               |
+| x   | x   | motion_tagging  | Motion Tagging (green box around motion).                                 | on/off or 1/2                               |
+| x   | x   | rtsp            | Native rtsp server. Requires RTSP firmware.                               | on/off or 1/2                               |
+|     | x   | reset_rotation  | Reset rotation.                                                           | -                                           |
+| x   | x   | fps             | Change FPS. Mostly seems to adjust shutter speed.                         | int                                         |
+| x   | x   | bitrate         | Change bitrate/quality of stream.                                         | int                                         |
+| x   |     | battery         | Returns json with battery info.                                           | -                                           |
+| x   |     | camera_info     | Returns json with camera parameters 1-60.                                 | -                                           |
+| x   |     | param_info      | Returns json values by key from `camera_info`.                            | (multiple)* 1-124/155 depending on firmware |
 
 
 ## PAYLOAD
@@ -55,8 +55,8 @@ This topic will move the camera to a specific angle.
 
 This topic supports two parameters:
 
-- `vertical`: Degrees of the angle. Can be 0-40. 
-- `horizontal`: Degrees of the angle. Can be 0-350. 
+- `vertical` (Positive values only): Degrees of the angle. Can be 0-180.  
+- `horizontal` (Positive values only): Degrees of the angle. Can be 0-350. 
 
 **JSON Payload Example:**
 ```json
