@@ -32,5 +32,5 @@ If you would like to build the container from source, you will need to edit your
 ```YAML
 build:
     context: ./app
-    dockerfile: Dockerfile.arm
+    args: [ ARM=1 ]
 ```
