@@ -1,4 +1,12 @@
-Two-factor authentication is supported and will automatically be detected, however additional steps are required to enter your verification code.
+Two-factor authentication is supported and will be automatically detected. However, there are some additional steps you need to follow to enter your verification code.
+
+
+**Optional:** If you have *multiple* two-factor authentication options configured for your Wyze account, you can use the `MFA_TYPE` option to specify the desired verification method for the bridge. The available options are:
+
+- `Email` 
+- `PrimaryPhone`
+- `TotpVerificationCode` 
+
 
 # Wyze API Key/ID
 
