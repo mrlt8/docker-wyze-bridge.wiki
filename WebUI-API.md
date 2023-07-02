@@ -1,11 +1,11 @@
 ## Camera/Streams
 
-### Stream status/details
+### Stream state/details
 
 ```text
 http://localhost:5000/api
 http://localhost:5000/api/<camera-name>
-http://localhost:5000/api/<camera-name>/status
+http://localhost:5000/api/<camera-name>/state
 ```
 
 
@@ -25,10 +25,19 @@ http://localhost:5000/api/<camera-name>/disable
 
 ### Camera controls/commands
 
-(see [Camera Control](https://github.com/mrlt8/docker-wyze-bridge/wiki/Camera-Commands) for available commands)
+(see [Camera Commands](https://github.com/mrlt8/docker-wyze-bridge/wiki/Camera-Commands#topics) page for available commands)
+
+Get value:
 ```text
-http://localhost:5000/api/<camera-name>/<command>
+http://localhost:5000/api/<cam-name>/<topic>
 ```
+
+Set value:
+```text
+http://localhost:5000/api/<cam-name>/<topic>/<payload>
+```
+
+See [REST API](https://github.com/mrlt8/docker-wyze-bridge/wiki/Camera-Commands#rest-api) section for more info
 
 ## Bridge Controls
 
