@@ -10,12 +10,12 @@ Two-factor authentication is supported and will be automatically detected. Howev
 
 # Wyze API Key/ID
 
-Starting with v2.3.0, two-factor authentication can be skipped entirely by setting the `API_KEY` and `API_ID`.
+Starting with v2.3.0, two-factor authentication can be skipped entirely by setting the `API_ID` and `API_KEY`.
 
 ```YAML
 environment:
-    - API_ID=My-Unique-App-ID-From-WYZE
-    - API_KEY=MySecretKeyFromWyze
+    - API_ID=My-Unique-KeyID-From-WYZE
+    - API_KEY=MySecretApiKeyFromWyze
 ```
 
 See the official support page for generating your key and ID: https://support.wyze.com/hc/en-us/articles/16129834216731
