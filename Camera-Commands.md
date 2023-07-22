@@ -15,11 +15,13 @@ Can be disabled with `DISABLE_CONTROL=True`.
 | x   | x   | status_light    | LED status light.                                                         | on/off or 1/2                               |
 | x   | x   | night_vision    | Night vision.                                                             | on/off/auto or 1/2/3                        |
 | x   | x   | irled           | IR/LED: 1/On = 850nm long range IR, 2/Off = 940 nmm close range IR.       | on/off or 1/2                               |
-| x   | x   | camera_time     | Get or set time on camera.                                                | -                                           |
+|     | x   | time_zone       | Set time zone on camera using the `Area/Location` [format][tzdb].         | str                                         |
+| x   | x   | camera_time     | Get or set time on camera used for video frames (NOT timestamp).          | -                                           |
 | x   | x   | night_switch    | Condition for auto night vision: 1/on = Dusk, 2/off = Dark.               | on/off or 1/2                               |
 | x   | x   | alarm           | Alarm/siren.                                                              | on/off or 1/2                               |
 | x   |     | start_boa       | Start boa HTTP server. older firmware only.                               | -                                           |
 | x   | x   | pan_cruise      | Pan scan/cruise. Automatically scan an area and pause at waypoints.       | on/off or 1/2                               |
+|     | x   | cruise_point    | Go to pan scan cruise point/waypoint by ID. `1-4`                         | int                                         |
 | x   | x   | cruise_points   | List of cruise/waypoints points for pan scan. *payload MUST be json.*     | See [cruise_points](#cruise_points)         |
 | x   | x   | ptz_position    | Vertical/horizontal angle.                                                | See [ptz_position](#ptz_position)           |
 |     | x   | rotary_degree   | Rotate camera by degree.                                                  | See [rotary_degree](#rotary_degree)         |
@@ -30,10 +32,14 @@ Can be disabled with `DISABLE_CONTROL=True`.
 |     | x   | reset_rotation  | Reset rotation.                                                           | -                                           |
 | x   | x   | fps             | Change FPS. Mostly seems to adjust shutter speed.                         | int                                         |
 | x   | x   | bitrate         | Change bitrate/quality of stream.                                         | int                                         |
+| x   | x   | osd_timestamp   | Toggle timestamp on video.                                                | on/off or 1/2                               |
+| x   | x   | osd_logo        | Toggle wyze logo on video.                                                | on/off or 1/2                               |
+| x   | x   | quick_reponse   | Doorbell quick response. `1-3`                                            | int                                         |
 | x   |     | battery         | Returns json with battery info.                                           | -                                           |
 | x   |     | camera_info     | Returns json with camera parameters 1-60.                                 | -                                           |
 | x   |     | param_info      | Returns json values by key from `camera_info`.                            | (multiple)* 1-124/155 depending on firmware |
 
+[tzdb]:https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 ## PAYLOAD
 
