@@ -11,7 +11,8 @@ Can be disabled with `DISABLE_CONTROL=True`.
 | --- | --- | --------------- | ------------------------------------------------------------------------- | ------------------------------------------- |
 | x   | x   | state           | Local stream state of the camera.                                         | start/stop/enable/disable                   |
 | x   | x   | power           | Power switch state of the camera. Sent via Wyze Cloud API (`run_action`). | on/off/restart                              |
-| x   |     | take_photo      | Take a photo on camera SD card.                                           | -                                           |
+| x   |     | update_snapshot | Update the snapshot from the rtsp stream - `/img/cam-name.jpg` on WebUI.  | -                                           |
+| x   |     | take_photo      | Take a photo on the camera's SD card.                                     | -                                           |
 | x   | x   | status_light    | LED status light.                                                         | on/off or 1/2                               |
 | x   | x   | night_vision    | Night vision.                                                             | on/off/auto or 1/2/3                        |
 | x   | x   | irled           | IR/LED: 1/On = 850nm long range IR, 2/Off = 940 nmm close range IR.       | on/off or 1/2                               |
