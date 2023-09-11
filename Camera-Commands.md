@@ -12,6 +12,7 @@ Can be disabled with `DISABLE_CONTROL=True`.
 | x   | x   | state           | Local stream state of the camera.                                         | start/stop/enable/disable                   |
 | x   | x   | power           | Power switch state of the camera. Sent via Wyze Cloud API (`run_action`). | on/off/restart                              |
 | x   |     | motion          | Returns current motion status. `MOTION_API` must be enabled.              | -                                           |
+| x   |     | motion_ts       | Returns the timestamp of the last motion. `MOTION_API` must be enabled.   | -                                           |
 | x   |     | update_snapshot | Update the snapshot from the rtsp stream - `/img/cam-name.jpg` on WebUI.  | -                                           |
 | x   |     | take_photo      | Take a photo on the camera's SD card.                                     | -                                           |
 | x   | x   | status_light    | LED status light.                                                         | on/off or 1/2                               |
