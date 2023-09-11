@@ -11,6 +11,7 @@ Can be disabled with `DISABLE_CONTROL=True`.
 | --- | --- | --------------- | ------------------------------------------------------------------------- | ------------------------------------------- |
 | x   | x   | state           | Local stream state of the camera.                                         | start/stop/enable/disable                   |
 | x   | x   | power           | Power switch state of the camera. Sent via Wyze Cloud API (`run_action`). | on/off/restart                              |
+| x   |     | motion          | Returns current motion status. `MOTION_API` must be enabled.              | -                                           |
 | x   |     | update_snapshot | Update the snapshot from the rtsp stream - `/img/cam-name.jpg` on WebUI.  | -                                           |
 | x   |     | take_photo      | Take a photo on the camera's SD card.                                     | -                                           |
 | x   | x   | status_light    | LED status light.                                                         | on/off or 1/2                               |
@@ -33,10 +34,13 @@ Can be disabled with `DISABLE_CONTROL=True`.
 |     | x   | reset_rotation  | Reset rotation.                                                           | -                                           |
 | x   | x   | fps             | Change FPS. Mostly seems to adjust shutter speed.                         | int                                         |
 | x   | x   | bitrate         | Change bitrate/quality of stream.                                         | int                                         |
+| x   | x   | hor_flip        | Flip the video horizontally.                                              | int                                         |
+| x   | x   | ver_flip        | Flip the video vertically.                                                | int                                         |
 | x   | x   | osd_timestamp   | Toggle timestamp on video.                                                | on/off or 1/2                               |
 | x   | x   | osd_logo        | Toggle wyze logo on video.                                                | on/off or 1/2                               |
-| x   | x   | quick_reponse   | Doorbell quick response. `1-3`                                            | int                                         |
-| x   |     | battery         | Returns json with battery info.                                           | -                                           |
+|     | x   | quick_response  | Doorbell quick response. `1-3`                                            | int                                         |
+| x   |     | battery         | Returns battery power level from the Web API.                             | -                                           |
+| x   |     | battery_usage   | Returns json with battery usage times.                                    | -                                           |
 | x   |     | camera_info     | Returns json with camera parameters 1-60.                                 | -                                           |
 | x   |     | param_info      | Returns json values by key from `camera_info`.                            | (multiple)* 1-124/155 depending on firmware |
 
