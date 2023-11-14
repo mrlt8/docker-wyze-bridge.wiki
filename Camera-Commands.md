@@ -44,6 +44,8 @@ Can be disabled with `DISABLE_CONTROL=True`.
 | x   |     | battery_usage   | Returns json with battery usage times.                                    | -                                           |
 | x   |     | camera_info     | Returns json with camera parameters 1-60.                                 | -                                           |
 | x   |     | param_info      | Returns json values by key from `camera_info`.                            | (multiple)* 1-124/155 depending on firmware |
+| x   |     | accessories     | Return accessory information in json format.                              | -                                           |
+|     | x   | spotlight       | Toggle the spotlight accessory (WYZEC3L).                                 | on/off or 1/2                               |
 
 [tzdb]:https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
