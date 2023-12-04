@@ -16,9 +16,8 @@ environment:
 
 # Nvidia GPU
 
-Notes:
-
-* Requires docker image with alternate build of ffmpeeg  - e.g. `latest-hw`
+> [!IMPORTANT]
+> Requires docker image with alternate build of ffmpeeg  - e.g. `latest-hw`
 
 ```yaml
 image: mrlt8/wyze-bridge:latest-hw
