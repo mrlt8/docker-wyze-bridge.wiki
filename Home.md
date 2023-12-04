@@ -8,7 +8,6 @@
 ![479shots_so](https://user-images.githubusercontent.com/67088095/224595527-05242f98-c4ab-4295-b9f5-07051ced1008.png)
 
 
-
 Create a local WebRTC, RTSP, RTMP, or HLS/Low-Latency HLS stream for most of your Wyze cameras including the outdoor, doorbell, and 2K cams. 
 
 No third-party or special firmware required.
@@ -17,30 +16,15 @@ It just works!
 
 Streams direct from camera without additional bandwidth or subscriptions.
 
-Based on [@noelhibbard's script](https://gist.github.com/noelhibbard/03703f551298c6460f2fd0bfdbc328bd#file-readme-md) with [kroo/wyzecam](https://github.com/kroo/wyzecam) and [aler9/rtsp-simple-server](https://github.com/aler9/rtsp-simple-server).
+Based on [@noelhibbard's script](https://gist.github.com/noelhibbard/03703f551298c6460f2fd0bfdbc328bd#file-readme-md) with [kroo/wyzecam](https://github.com/kroo/wyzecam) and [bluenviron/mediamtx](https://github.com/bluenviron/mediamtx).
 
 Please consider ⭐️ starring or [☕️ sponsoring](https://ko-fi.com/mrlt8) this project if you found it useful, or use the [affiliate link](https://amzn.to/3NLnbvt) when shopping on amazon!
 
 
-## Quick Start
+> [!IMPORTANT]
+> As of July 2023, you will need to **update your bridge to v2.3.x or newer** for compatibility with the latest changes to the Wyze API.
 
-Install [docker](https://docs.docker.com/get-docker/) and use your Wyze credentials to run:
-
-```bash
-docker run \
-  -e WYZE_EMAIL=you@email.com \
-  -e WYZE_PASSWORD=yourpassw0rd \
-  -p 1935:1935 -p 8554:8554 -p 8888:8888 -p 5000:5000 \
-  mrlt8/wyze-bridge:latest
-```
-
-You can then use the web interface at `http://localhost:5000` where localhost is the hostname or ip of the machine running the bridge.
-
-See [basic usage](#basic-usage) for additional information.
-
-## Supported Cameras
-
-![Wyze Cam v1](https://img.shields.io/badge/wyze_v1-yes-success.svg)
+![Wyze Cam V1](https://img.shields.io/badge/wyze_v1-yes-success.svg)
 ![Wyze Cam V2](https://img.shields.io/badge/wyze_v2-yes-success.svg)
 ![Wyze Cam V3](https://img.shields.io/badge/wyze_v3-yes-success.svg)
 ![Wyze Cam V3 Pro](https://img.shields.io/badge/wyze_v3_pro-yes-success.svg)
@@ -52,31 +36,50 @@ See [basic usage](#basic-usage) for additional information.
 ![Wyze Cam Outdoor](https://img.shields.io/badge/wyze_outdoor-yes-success.svg)
 ![Wyze Cam Outdoor V2](https://img.shields.io/badge/wyze_outdoor_v2-yes-success.svg)
 ![Wyze Cam Doorbell](https://img.shields.io/badge/wyze_doorbell-yes-success.svg)
+![Wyze Cam Doorbell V2](https://img.shields.io/badge/wyze_doorbell_v2-yes-success.svg)
 
-![Wyze Cam Doorbell Pro](https://img.shields.io/badge/wyze_doorbell_pro-no-inactive.svg)
-![Wyze Cam OG](https://img.shields.io/badge/wyze_og-no-inactive.svg)
-![Wyze Cam OG 3x](https://img.shields.io/badge/wyze_og_3x-no-inactive.svg)
+See the [supported cameras](#supported-cameras) section for additional information.
 
-| Camera                        | Model          | Supported                                                   |
-| ----------------------------- | -------------- | ----------------------------------------------------------- |
-| Wyze Cam v1 [HD only]         | WYZEC1         | ✅                                                           |
-| Wyze Cam V2                   | WYZEC1-JZ      | ✅                                                           |
-| Wyze Cam V3                   | WYZE_CAKP2JFUS | ✅                                                           |
-| Wyze Cam V3 Pro [2K]          | HL_CAM3P       | ✅                                                           |
-| Wyze Cam Floodlight           | WYZE_CAKP2JFUS | ✅                                                           |
-| Wyze Cam Pan                  | WYZECP1_JEF    | ✅                                                           |
-| Wyze Cam Pan v2               | HL_PAN2        | ✅                                                           |
-| Wyze Cam Pan v3               | HL_PAN3        | ✅                                                           |
-| Wyze Cam Pan Pro [2K]         | HL_PANP        | ✅                                                           |
-| Wyze Cam Outdoor              | WVOD1          | ✅                                                           |
-| Wyze Cam Outdoor v2           | HL_WCO2        | ✅                                                           |
-| Wyze Cam Doorbell             | WYZEDB3        | ✅                                                           |
-| Wyze Battery Cam Pro          | AN_RSCW        | ❓                                                           |
-| Wyze Cam Doorbell Pro 2       | AN_RDB1        | ❓                                                           |
-| Wyze Cam Flood Light Pro [2K] | LD_CFP         | ❓                                                           |
-| Wyze Cam Doorbell Pro         | GW_BE1         | [⚠️](https://github.com/mrlt8/docker-wyze-bridge/issues/276) |
-| Wyze Cam OG                   | GW_GC1         | [⚠️](https://github.com/mrlt8/docker-wyze-bridge/issues/677) |
-| Wyze Cam OG Telephoto 3x      | GW_GC2         | [⚠️](https://github.com/mrlt8/docker-wyze-bridge/issues/677) |
+
+## Quick Start
+
+Install [docker](https://docs.docker.com/get-docker/) and run:
+
+```bash
+docker run -p 8554:8554 -p 8888:8888 -p 5000:5000 mrlt8/wyze-bridge
+```
+
+You can then use the web interface at `http://localhost:5000` where localhost is the hostname or ip of the machine running the bridge.
+
+See [basic usage](#basic-usage) for additional information or visit the [wiki page](https://github.com/mrlt8/docker-wyze-bridge/wiki/Home-Assistant) for additional information on using the bridge as a Home Assistant Add-on.
+
+
+## Supported Cameras
+
+
+| Camera                        | Model          | Tutk Support                                                 | Latest FW |
+| ----------------------------- | -------------- | ------------------------------------------------------------ | --------- |
+| Wyze Cam v1 [HD only]         | WYZEC1         | ✅                                                            | 3.9.4.x   |
+| Wyze Cam V2                   | WYZEC1-JZ      | ✅                                                            | 4.9.9.x   |
+| Wyze Cam V3                   | WYZE_CAKP2JFUS | ✅                                                            | 4.36.11.x |
+| Wyze Cam V4 [2K]              | HL_CAM4        | ❓                                                            | 4.52.?    |
+| Wyze Cam Floodlight           | WYZE_CAKP2JFUS | ✅                                                            | 4.36.11.x |
+| Wyze Cam Floodlight V2        | HL_CFL2        | ❓                                                            | -         |
+| Wyze Cam V3 Pro [2K]          | HL_CAM3P       | ✅                                                            | 4.58.11.x |
+| Wyze Cam Pan                  | WYZECP1_JEF    | ✅                                                            | 4.10.9.x  |
+| Wyze Cam Pan v2               | HL_PAN2        | ✅                                                            | 4.49.11.x |
+| Wyze Cam Pan v3               | HL_PAN3        | ✅                                                            | 4.50.4.x  |
+| Wyze Cam Pan Pro [2K]         | HL_PANP        | ✅                                                            | -         |
+| Wyze Cam Outdoor              | WVOD1          | ✅                                                            | 4.17.4.x  |
+| Wyze Cam Outdoor v2           | HL_WCO2        | ✅                                                            | 4.48.4.x  |
+| Wyze Cam Doorbell             | WYZEDB3        | ✅                                                            | 4.25.1.x  |
+| Wyze Cam Doorbell v2 [2K]     | HL_DB2         | ✅                                                            | 4.51.1.x  |
+| Wyze Cam Doorbell Pro 2       | AN_RDB1        | ❓                                                            | -         |
+| Wyze Battery Cam Pro          | AN_RSCW        | [⚠️](https://github.com/mrlt8/docker-wyze-bridge/issues/1011) | -         |
+| Wyze Cam Flood Light Pro [2K] | LD_CFP         | [⚠️](https://github.com/mrlt8/docker-wyze-bridge/issues/822)  | -         |
+| Wyze Cam Doorbell Pro         | GW_BE1         | [⚠️](https://github.com/mrlt8/docker-wyze-bridge/issues/276)  | -         |
+| Wyze Cam OG                   | GW_GC1         | [⚠️](https://github.com/mrlt8/docker-wyze-bridge/issues/677)  | -         |
+| Wyze Cam OG Telephoto 3x      | GW_GC2         | [⚠️](https://github.com/mrlt8/docker-wyze-bridge/issues/677)  | -         |
 
 
 ## Requirements
@@ -94,6 +97,11 @@ Should work on most x64 systems as well as on some arm-based systems like the Ra
 
 The container can be run on its own, in [Portainer](https://github.com/mrlt8/docker-wyze-bridge/wiki/Portainer), [Unraid](https://github.com/mrlt8/docker-wyze-bridge/issues/236), as a [Home Assistant Add-on](https://github.com/mrlt8/docker-wyze-bridge/wiki/Home-Assistant), locally or remotely in the cloud.
 
+### Ubiquiti Unifi 
+
+> [!NOTE]  
+> Some network adjustments may be needed - see [this discussion](https://github.com/mrlt8/docker-wyze-bridge/discussions/891) for more information.
+
 ## Basic Usage
 
 ### docker-compose (recommended)
@@ -105,6 +113,12 @@ This is similar to the docker run command, but will save all your options in a y
 3. Run `docker-compose up`.
 
 Once you're happy with your config you can use `docker-compose up -d` to run it in detached mode.
+
+> [!CAUTION]
+> If your credentials have special characters, you must escape them or leave your credentials blank and use the webUI to login.
+
+> [!NOTE] 
+> You may need to [update the WebUI links](https://github.com/mrlt8/docker-wyze-bridge/wiki/WebUI#custom-ports) if you're changing the ports or using a reverse proxy.
 
 #### Updating your container
 
