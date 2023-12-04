@@ -10,7 +10,8 @@ Two-factor authentication is supported and will be automatically detected. Howev
 
 # Wyze API Key/ID
 
-Starting with v2.3.0, two-factor authentication can be skipped entirely by setting the `API_ID` and `API_KEY`.
+> [!TIP]
+> Starting with v2.3.0, two-factor authentication can be skipped entirely by setting the `API_ID` and `API_KEY`.
 
 ```YAML
 environment:
@@ -20,11 +21,13 @@ environment:
 
 See the official support page for generating your key and ID: https://support.wyze.com/hc/en-us/articles/16129834216731
 
-Note: the key and ID are unique to a single account, so you will need to generate a new set for each account.
+> [!CAUTION]
+> The key and ID are unique to a single account, so you will need to generate a new set for each account.
 
 # WebUI
 
-Starting with v1.8.7, visiting the WebUI should give you a form where you can submit your 2FA code.
+> [!NOTE]
+> Starting with v1.8.7, visiting the WebUI should give you a form where you can submit your 2FA code.
 
 <img width="586" alt="2fa" src="https://user-images.githubusercontent.com/67088095/188294665-9884f5d5-1831-458f-8dee-c06eede6f14b.png">
 
