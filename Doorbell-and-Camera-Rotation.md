@@ -4,6 +4,10 @@ Rotation may require additional resources when enabled as the video has to be de
 
 ## Rotate doorbells:
 
+> [!NOTE]
+> Wyze Cam Doorbell v2 does not require rotation.
+
+
   ```YAML
   environment:
       ..
