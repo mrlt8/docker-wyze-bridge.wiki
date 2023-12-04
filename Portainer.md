@@ -12,8 +12,8 @@ See Portainer documentation for additional info: https://docs.portainer.io/user/
 
 If you have Two-Factor Authentication enabled on your wyze account ("Two-Step Verification" in the wyze app), you'll need to enter your verification code when you login.
 
-
-**Starting with v1.8.7, visiting the WebUI should give you a form where you can submit your 2FA code.**
+> [!NOTE]
+> Starting with v1.8.7, the WebUI will now allow you to submit your 2FA code directly.
 
 ***
 
