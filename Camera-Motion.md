@@ -1,6 +1,7 @@
 Uses motion events from the Wyze Web API, so an active connection to the camera is not required - great for battery based cams. 
 
-Please note, that this will be limited by the 5 minute cooldown between events, so a CamPlus subscription is recommended if you need more frequent detection.
+> [!NOTE]
+> Each device will be limited by its own 5 minute cooldown, so a CamPlus subscription is recommended if you need more frequent detection.
 
 ### Config
   * `MOTION_API=True`  to enable motion events. (Default: False)
