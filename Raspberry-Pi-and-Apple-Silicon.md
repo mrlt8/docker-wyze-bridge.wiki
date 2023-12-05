@@ -1,4 +1,7 @@
-The default `docker-compose.yml` will pull a multi-arch image that has support for both amrv7 and arm64, and no changes are required to run the container as is.
+> [!IMPORTANT]
+> You will need to update to v2.6.x or newer to tun the 64-bit version of the bridge on arm64.
+
+The default `docker-compose.yml` will pull a multi-arch image that has support for both amr32v7 and arm64v8, and no changes are required to run the container as is.
 
 ## Troubleshooting
 
@@ -25,12 +28,3 @@ wget http://ftp.us.debian.org/debian/pool/main/libs/libseccomp/libseccomp2_2.5.1
 sudo dpkg -i libseccomp2_2.5.1-1_armhf.deb
 ```
 
-## Build from source
-
-If you would like to build the container from source, you will need to edit your `docker-compose.yml` to use the arm libraries by removing or commenting out the line `image: mrlt8/wyze-bridge:latest` and adding the following three lines:
-
-```YAML
-build:
-    context: ./app
-    args: [ ARM=1 ]
-```
