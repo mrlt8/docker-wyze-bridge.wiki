@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> You will need to update to v2.6.x or newer to tun the 64-bit version of the bridge on arm64.
+> You will need to update to v2.6.x or newer to run the 64-bit version of the bridge on arm64.
 
 The default `docker-compose.yml` will pull a multi-arch image that has support for both amr32v7 and arm64v8, and no changes are required to run the container as is.
 
