@@ -1,3 +1,7 @@
+> [!IMPORTANT]  
+> As of April 2024, two-factor/multi-factor authentication has been deprecated as due to changes in the authentication API ([#1163](https://github.com/mrlt8/docker-wyze-bridge/issues/1163)).
+> Please switch to the [Wyze API Key/ID](#wyze-api-keyid) method listed below.
+
 Two-factor authentication is supported and will be automatically detected. However, there are some additional steps you need to follow to enter your verification code.
 
 
@@ -15,6 +19,8 @@ Two-factor authentication is supported and will be automatically detected. Howev
 
 ```YAML
 environment:
+    - WYZE_EMAIL=me@email.com
+    - WYZE_PASSWORD=myPassword
     - API_ID=My-Unique-KeyID-From-WYZE
     - API_KEY=MySecretApiKeyFromWyze
 ```
