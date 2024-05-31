@@ -47,12 +47,22 @@ environment:
 - CAM_NAME: My Camera
   MOTION_WEBHOOKS: http://localhost/myEvent
   ```
+#### Webhooks payload
 
-Image url and title are available in the request header:
 ```
-X-Title: Motion detected on cam-name
+Motion detected on cam-name at hh:mm:ss
+```
+
+Image url and camera name are available in the request header:
+```
+X-Title: Motion Event
 X-Attach: https://...
+X-Tags: camera-name, motion
+X-Camera: camera-name
+X-Event: motion
 ```
+
+
 
 ### ntfy
 
