@@ -26,14 +26,15 @@ where `CAM_NAME` is the camera name in UPPERCASE and `_` in place of spaces and 
 
 ```yaml
 environment:
-    - QUALITY_CAM_NAME=HD120
+    - QUALITY_CAM_NAME=HD500
 ```
 
 Additional info:
 
 - Resolution can be set to `SD` (360p in the app), `HD` - 640x360/1920x1080 for cams or 480x640/1296x1728 for doorbells.
 - Use `HD` to select the 2K (2560x1440) stream on the Pro cameras.
-- Bitrate can be set from 30 to 255. Some bitrates may not work with certain resolutions.
+- Some bitrates may not work with certain resolutions.
+- Bitrate value can be set above 255 starting with v2.9.x of the bridge. (e.g. `QUALITY=HD8000`)
 - Adjusting the bitrate and resolution in the bridge _may_ also change the stream in the wyze app and vice versa on older firmware.
 - App equivalents would be:
   - 360p - SD30
