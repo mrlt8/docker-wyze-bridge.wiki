@@ -164,12 +164,11 @@ This topic will set the individual cruise points/waypoints for pan scan.
 
 - Payload should contain a `list` of waypoints.
   
- Each waypoint supports four parameters:
+ Each waypoint supports three parameters:
 
   - `vertical`: Degrees of the angle. Can be 0-40. 
   - `horizontal`: Degrees of the angle. Can be 0-350. 
   - `time`: seconds to wait. can be 10-255. Defaults to 10.
-  - `blank`: isBlankPst? Can be 0 or 1. Typically 0.
 
 
 **JSON Payload Example:**
