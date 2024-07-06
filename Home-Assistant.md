@@ -100,7 +100,7 @@ MEDIAMTX:
 # Adding Cameras
 ## Generic Camera
 Your cameras can be added to Home Assistant using the [generic camera platform](https://www.home-assistant.io/integrations/generic/).
-- **still_image_url**: `http://127.0.0.1:8123/local/cam-name.jpg`
+- **still_image_url**: `http://127.0.0.1:5000/snapshot/cam-name.jpg`
 - **stream_source**: `rtsp://127.0.0.1:8554/cam-name`
 
 ## FFmpeg Camera
