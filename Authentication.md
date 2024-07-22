@@ -60,7 +60,8 @@
   - Multiple paths can be specified by using a comma. If none are provided, the user will have access to all paths/streams 
 - Multiple users can be specified by using  `|` as a separator 
 
-#### EXAMPLES:
+**EXAMPLES:**
+
 ```
 STREAM_AUTH=user:pass@cam-1,other-cam|second-user:password@just-one-cam|user3:pass
 ```
