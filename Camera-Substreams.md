@@ -1,3 +1,8 @@
+> [!IMPORTANT] 
+> WebUI and stream authentication will be enabled by default to prevent unintentional access. 
+> 
+> Please see the [Authentication](https://github.com/mrlt8/docker-wyze-bridge/wiki/Authentication) page for more information.
+
 The bridge can pull two simultaneous streams from each camera (high and low resolution), however, the camera firmware needs to support this feature for it to work properly. 
 
 If enabled, the bridge will create a substream for the camera with `-sub` at the end of the URI. e.g.:

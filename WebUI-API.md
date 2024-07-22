@@ -1,3 +1,9 @@
+> [!IMPORTANT] 
+> WebUI and stream authentication will be enabled by default to prevent unintentional access. 
+> 
+> Please see the [Authentication](https://github.com/mrlt8/docker-wyze-bridge/wiki/Authentication) page for more information.
+
+
 ## Camera/Streams
 
 ### Stream state/details

@@ -1,3 +1,8 @@
+> [!IMPORTANT] 
+> WebUI and stream authentication will be enabled by default to prevent unintentional access. 
+> 
+> Please see the [Authentication](https://github.com/mrlt8/docker-wyze-bridge/wiki/Authentication) page for more information.
+
 ### Snapshots
 
 Cached snapshots are accessible using the `/img/cam-name.jpg` endpoint. A new snapshot will be generated if an existing one is not found.

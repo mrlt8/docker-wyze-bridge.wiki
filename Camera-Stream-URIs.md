@@ -1,3 +1,8 @@
+> [!IMPORTANT] 
+> WebUI and stream authentication will be enabled by default to prevent unintentional access. 
+> 
+> Please see the [Authentication](https://github.com/mrlt8/docker-wyze-bridge/wiki/Authentication) page for more information.
+
 The bridge will create streams for each of your cameras which can be accessed at the following URIs, where `cam-name` is the name of the camera set in the Wyze app and converted to lower case with hyphens in place of spaces. e.g. 'Front Door' would be `/front-door`
 
 Replace localhost with the hostname or ip of the machine running the bridge:
