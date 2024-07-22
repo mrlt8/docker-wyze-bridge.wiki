@@ -40,6 +40,7 @@
 - WB_API=My-Custom-API-Key-For-WebUI
 ```
 
+- A unique API key will be accessible at the bottom of your WebUI.
 - Streams will also require authentication when `WB_AUTH` is enabled.
   - username: `wb`
   - password: `My-Custom-API-Key-For-WebUI`
