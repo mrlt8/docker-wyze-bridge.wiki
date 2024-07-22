@@ -31,32 +31,50 @@ Or to specify select cameras, where `CAM_NAME` is the camera name in UPPERCASE a
         - /local/path/on/host/:/record/
   ```
 
-  You can also configure the path where the clips will be saved using `RECORD_PATH`. The camera name is available as an optional variable `{cam_name}` for lowercase and `{CAM_NAME}` for uppercase
-
-  ```yaml
-    - RECORD_PATH=/record/{cam_name}
-  ```
-
-- File name config:
+- File name:
   
-  By default, the bridge will name the files with the current date time using the format: `CAM_NAME_YYYY-MM-DD_HH-MM-SS_TZ.mp4`. The camera name is available as an optional variable `{cam_name}` for lowercase and `{CAM_NAME}` for uppercase, and the time portion of the name can be customized using the [strftime](https://strftime.org) format:
+  You can configure the path where the clips will be saved using `RECORD_PATH`. Available variables are `%path` or `{cam_name}`, `%Y` `%m` `%d` `%H` `%M` `%S` `%f` `%s` (time in [strftime](https://strftime.org) format). The camera name is also available as `{cam_name}` for lowercase and `{CAM_NAME}` for uppercase.
 
   ```yaml
-    - RECORD_FILE_NAME={cam_name}_%Y%m%d_%H_%M_%S
+  environment:
+    - RECORD_PATH=/record/{cam_name}_%Y-%m-%d_%H-%M-%S
   ```
+  This would record to: `/record/my-cam_2024-01-01_09-42-12.mp4`
+
+
+  You can optionally configure the name of the file:
+
+  ```yaml
+  - RECORD_PATH=/record/{cam_name}/%Y-%m-%d
+  - RECORD_FILE_NAME={cam_name}_%H_%M_%S
+  ```
+  This would record to: `/record/my-cam/2024-01-01/my-cam_09-42-12.mp4`
+
 
   The timezone used for the name can be configured using [TZ database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones):
 
   ```yaml
+  environment:
     - TZ=America/New_York
   ```
 
 - File segment length:
-  
-  The bridge will split the recordings into 60 second clips from the top of the hour by default, however, this can be changed using:
+
+  The bridge will split the recordings into 60 second clips. You can use `s` for seconds , `h` for hours. 
 
   ```yaml
-    - RECORD_LENGTH=300
+  environment:
+    - RECORD_LENGTH=300s
+  ```
+
+- Delete old recordings:
+
+  Use `s` for seconds , `h` for hours. Set to 0s to disable automatic deletion. Defaults to `0s`
+
+  ```yaml
+  environment:
+  - RECORD_KEEP=24h
+  ```
 
 ## Livestreaming
 
