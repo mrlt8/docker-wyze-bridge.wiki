@@ -1,3 +1,8 @@
+> [!IMPORTANT] 
+> WebUI and stream authentication will be enabled by default to prevent unintentional access. 
+> 
+> Please see the [Authentication](https://github.com/mrlt8/docker-wyze-bridge/wiki/Authentication) page for more information.
+
 **This is a work in progress and feedback would be appreciated**
 
 Send basic command to the camera over MQTT or the WebUI's REST API.
